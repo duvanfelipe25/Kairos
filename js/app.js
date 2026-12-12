@@ -106,7 +106,7 @@
     if (cId < 0) return inv;
     rows.slice(1).forEach(function (r) {
       var id = (r[cId] || "").trim();
-      if (!id) return;
+      if (!id || norm(id) === head[cId]) return; // vacío o encabezado repetido de otra pestaña
       var colorName = cColor >= 0 ? (r[cColor] || "").trim() : "";
       var rawStock = cStock >= 0 ? (r[cStock] || "").trim() : "";
       var stock = rawStock === "" ? null : Math.max(0, parseInt(rawStock.replace(/[^\d-]/g, ""), 10) || 0);
@@ -140,8 +140,19 @@
       }
     } catch (e) { /* sin caché */ }
     var local = ROOT + "data/inventario.csv";
-    var first = CONFIG.inventoryUrl ? fetchText(CONFIG.inventoryUrl).catch(function (err) {
-      if (window.console) console.warn("Kairos: no se pudo leer Google Sheets, uso data/inventario.csv.", err);
+    // inventoryUrl puede ser un enlace o una lista de enlaces (una pestaña de la hoja por categoría)
+    var urls = [].concat(CONFIG.inventoryUrl || []).filter(Boolean);
+    var first = urls.length ? Promise.all(urls.map(function (u) {
+      return fetchText(u).catch(function (err) {
+        if (window.console) console.warn("Kairos: no se pudo leer una pestaña de Google Sheets.", u, err);
+        return null;
+      });
+    })).then(function (texts) {
+      var ok = texts.filter(function (t) { return t != null; });
+      if (!ok.length) throw new Error("Sin datos de Google Sheets");
+      return ok.join("\n");
+    }).catch(function (err) {
+      if (window.console) console.warn("Kairos: uso data/inventario.csv.", err);
       return fetchText(local);
     }) : fetchText(local);
     inventoryPromise = first.then(function (text) {

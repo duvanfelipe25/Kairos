@@ -5,9 +5,9 @@ Cuando cambias un número en la hoja, la tienda lo muestra en unos minutos, sin 
 
 ## 1. Crear la hoja
 
-1. Abre Google Sheets y crea una hoja nueva. Llama a la pestaña **Inventario**.
-2. Importa la plantilla `data/inventario.csv` (Archivo > Importar > Subir > "Reemplazar la hoja actual").
-   Ya trae una fila por cada producto de la tienda.
+La hoja **Inventario Kairos** ya está creada en tu Google Drive, con **una pestaña por categoría**:
+Parlantes, Audífonos, Relojes, Carga, Accesorios, Iluminación y Hogar. Todas tienen las mismas columnas.
+(La plantilla `data/inventario.csv` del repositorio solo se usa si Google no responde.)
 
 Las columnas son:
 
@@ -42,13 +42,18 @@ se pintan solos; usa `codigo_color` solo si quieres un tono exacto.
 1. En la hoja: **Archivo > Compartir > Publicar en la web**.
 2. Elige la pestaña **Inventario** y el formato **Valores separados por comas (.csv)**. Toca **Publicar**.
 3. Copia el enlace (termina en `output=csv`).
-4. Abre `js/config.js` y pégalo en `inventoryUrl`:
+4. `js/config.js` tiene en `inventoryUrl` una línea por pestaña. Cada línea es el enlace publicado
+   con el número `gid` de la pestaña (lo ves en la barra de direcciones al abrirla: `...#gid=NUMERO`).
 
 ```js
-inventoryUrl: "https://docs.google.com/spreadsheets/d/e/XXXX/pub?gid=0&single=true&output=csv",
+inventoryUrl: [
+  "https://docs.google.com/spreadsheets/d/e/XXXX/pub?gid=1324439838&single=true&output=csv", // Parlantes
+  ...
+],
 ```
 
-5. Sube el cambio a GitHub. Listo.
+5. **Si creas una pestaña nueva**, agrega su línea con su `gid` y sube el cambio a GitHub.
+   Mover productos entre pestañas existentes no requiere cambiar nada.
 
 Google tarda hasta 5 minutos en actualizar el CSV publicado, y cada navegador guarda el
 inventario 3 minutos (`cacheMinutes` en `js/config.js`).
