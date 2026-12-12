@@ -6,477 +6,632 @@
   <title>Productos de tecnolog&#237;a | Kairos Tecnology</title>
   <meta name="description" content="Cat&#225;logo de Kairos Tecnology: aud&#237;fonos, parlantes, smartwatch, cargadores, iluminaci&#243;n LED y c&#225;maras con env&#237;o a todo Colombia.">
   <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#6D3FE0">
   <link rel="canonical" href="https://duvanfelipe25.github.io/Kairos/productos.html">
   <meta property="og:title" content="Productos de tecnolog&#237;a | Kairos Tecnology">
   <meta property="og:description" content="Cat&#225;logo de Kairos Tecnology: aud&#237;fonos, parlantes, smartwatch, cargadores, iluminaci&#243;n LED y c&#225;maras con env&#237;o a todo Colombia.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
   <link rel="icon" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 
 </head>
 <body>
-  <a class="skip" href="#contenido">Ir al contenido</a>  <header>
+  <a class="skip" href="#contenido">Ir al contenido</a>  <div class="topbar">Envíos a todo Colombia · Pago contra entrega en Bogotá</div>
+  <header class="site-header">
     <div class="nav">
       <a class="brand" href="index.html">
-        <img src="logo.svg" alt="Logo Kairos Tecnology" width="40" height="40">
-        KAIROS TECNOLOGY
+        <img src="logo.svg" alt="" width="40" height="40">
+        <span>KAIROS <em>TECNOLOGY</em></span>
       </a>
-      <nav class="pills" aria-label="Principal">
-        <a class="pill active" href="productos.html">Explorar productos</a>
-        <a class="pill" href="nosotros.html">Nosotros</a>
-        <a class="pill" href="contacto.html">Contacto</a>
-        <a class="pill cart-pill" href="carrito.html" aria-label="Carrito">Carrito <span class="cart-count" id="cart-count">0</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Principal">
+          <a class="nav-link" href="index.html">Inicio</a>
+          <a class="nav-link" href="productos.html" aria-current="page">Productos</a>
+          <a class="nav-link" href="nosotros.html">Nosotros</a>
+          <a class="nav-link" href="contacto.html">Contacto</a>
       </nav>
+      <div class="nav-actions">
+        <a class="cart-btn" href="carrito.html" aria-label="Ver carrito"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="cart-count" id="cart-count" data-count="0">0</span></a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
     </div>
   </header>
   <main id="contenido" class="view">
-    <h1 class="view-title">Nuestros productos</h1>
-    <p class="lead">Audio, relojes, carga, iluminación y accesorios para tu celular, tu computador y tu hogar.</p>
+    <div class="page-head">
+      <h1 class="view-title">Nuestros productos</h1>
+      <p class="lead">Audio, relojes, carga, iluminación y accesorios para tu celular, tu computador y tu hogar. Elige el color directamente en cada producto.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="sr">Buscar productos</span><input type="search" id="search" placeholder="Buscar audífonos, cargador, LED..." autocomplete="off"></label>
+      <label class="select"><span class="sr">Ordenar</span>
+        <select id="sort">
+          <option value="relevancia">Más relevantes</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre (A-Z)</option>
+        </select>
+      </label>
+      <label class="toggle"><input type="checkbox" id="only-stock"> Solo disponibles</label>
+    </div>
     <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría">
-      <button class="pill active" data-filter="todos" type="button">Todos</button>
-      <button class="pill" data-filter="audio" type="button">Audio</button>
-      <button class="pill" data-filter="relojes" type="button">Relojes</button>
-      <button class="pill" data-filter="carga" type="button">Carga</button>
-      <button class="pill" data-filter="accesorios" type="button">Accesorios</button>
-      <button class="pill" data-filter="iluminacion" type="button">Iluminación</button>
-      <button class="pill" data-filter="hogar" type="button">Hogar</button>
+        <button class="chip active" data-filter="todos" type="button" aria-pressed="true">Todos</button>
+        <button class="chip" data-filter="audio" type="button" aria-pressed="false">Audio</button>
+        <button class="chip" data-filter="relojes" type="button" aria-pressed="false">Relojes</button>
+        <button class="chip" data-filter="carga" type="button" aria-pressed="false">Carga</button>
+        <button class="chip" data-filter="accesorios" type="button" aria-pressed="false">Accesorios</button>
+        <button class="chip" data-filter="iluminacion" type="button" aria-pressed="false">Iluminación</button>
+        <button class="chip" data-filter="hogar" type="button" aria-pressed="false">Hogar</button>
     </div>
-    <span class="count" id="count">Mostrando 42 de 42 productos</span>
+    <span class="count" id="count" aria-live="polite">Mostrando 42 de 42 productos</span>
     <div class="grid" id="grid">
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/diadema-k22.html" aria-label="Ver Diadema Movisun K22"><img src="img/diadema-k22.jpg" alt="Diadema Movisun K22" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Inal&#225;mbrico</div>
-        <h2 class="card-title"><a href="productos/diadema-k22.html">Diadema Movisun K22</a></h2>
-        <p>Hasta 70 horas de autonom&#237;a, Bluetooth 5.3 y micr&#243;fono HD para llamadas.</p>
-        <div class="price">80.000<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/diadema-k22.html">Ver detalle</a>
-        <button class="btn-add" data-add="diadema-k22" data-name="Diadema Movisun K22" type="button">Agregar</button>
+      <article class="product" data-id="diadema-k22" data-cat="audio" data-price="80000" data-name="diadema movisun k22">
+        <a class="thumb" href="productos/diadema-k22.html" tabindex="-1" aria-hidden="true"><img src="img/diadema-k22.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/diadema-k22-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Inal&#225;mbrico</div>
+          <h3 class="card-title"><a href="productos/diadema-k22.html">Diadema Movisun K22</a></h3>
+          <p>Hasta 70 horas de autonom&#237;a, Bluetooth 5.3 y micr&#243;fono HD para llamadas.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$80.000<small>COP</small></div>
+            <button class="btn-add" data-add="diadema-k22" data-name="Diadema Movisun K22" type="button" aria-label="Agregar Diadema Movisun K22 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/diadema-gs1.html" aria-label="Ver Diadema SGS GS1"><img src="img/diadema-gs1.jpg" alt="Diadema SGS GS1" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Gaming</div>
-        <h2 class="card-title"><a href="productos/diadema-gs1.html">Diadema SGS GS1</a></h2>
-        <p>Over-ear con aislamiento de ruido, micr&#243;fono integrado y luces LED laterales.</p>
-        <div class="price">60.000<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/diadema-gs1.html">Ver detalle</a>
-        <button class="btn-add" data-add="diadema-gs1" data-name="Diadema SGS GS1" type="button">Agregar</button>
+      <article class="product" data-id="diadema-gs1" data-cat="audio" data-price="60000" data-name="diadema sgs gs1">
+        <a class="thumb" href="productos/diadema-gs1.html" tabindex="-1" aria-hidden="true"><img src="img/diadema-gs1.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/diadema-gs1-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Gaming</div>
+          <h3 class="card-title"><a href="productos/diadema-gs1.html">Diadema SGS GS1</a></h3>
+          <p>Over-ear con aislamiento de ruido, micr&#243;fono integrado y luces LED laterales.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$60.000<small>COP</small></div>
+            <button class="btn-add" data-add="diadema-gs1" data-name="Diadema SGS GS1" type="button" aria-label="Agregar Diadema SGS GS1 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/tg-339.html" aria-label="Ver Parlante TG 339"><img src="img/tg-339.jpg" alt="Parlante TG 339" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Port&#225;til</div>
-        <h2 class="card-title"><a href="productos/tg-339.html">Parlante TG 339</a></h2>
-        <p>Compacto, con correa de transporte, luces RGB y resistente al polvo.</p>
-        <div class="price">40.000<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/tg-339.html">Ver detalle</a>
-        <button class="btn-add" data-add="tg-339" data-name="Parlante TG 339" type="button">Agregar</button>
+      <article class="product" data-id="tg-339" data-cat="audio" data-price="40000" data-name="parlante tg 339">
+        <a class="thumb" href="productos/tg-339.html" tabindex="-1" aria-hidden="true"><img src="img/tg-339.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/tg-339-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Port&#225;til</div>
+          <h3 class="card-title"><a href="productos/tg-339.html">Parlante TG 339</a></h3>
+          <p>Compacto, con correa de transporte, luces RGB y resistente al polvo.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$40.000<small>COP</small></div>
+            <button class="btn-add" data-add="tg-339" data-name="Parlante TG 339" type="button" aria-label="Agregar Parlante TG 339 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/tg-359.html" aria-label="Ver Parlante TG 359"><img src="img/tg-359.jpg" alt="Parlante TG 359" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Port&#225;til</div>
-        <h2 class="card-title"><a href="productos/tg-359.html">Parlante TG 359</a></h2>
-        <p>Sonido est&#233;reo con modo TWS, luces RGB, radio FM y manos libres.</p>
-        <div class="price">40.000<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/tg-359.html">Ver detalle</a>
-        <button class="btn-add" data-add="tg-359" data-name="Parlante TG 359" type="button">Agregar</button>
+      <article class="product" data-id="tg-359" data-cat="audio" data-price="40000" data-name="parlante tg 359">
+        <a class="thumb" href="productos/tg-359.html" tabindex="-1" aria-hidden="true"><img src="img/tg-359.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/tg-359-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Port&#225;til</div>
+          <h3 class="card-title"><a href="productos/tg-359.html">Parlante TG 359</a></h3>
+          <p>Sonido est&#233;reo con modo TWS, luces RGB, radio FM y manos libres.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$40.000<small>COP</small></div>
+            <button class="btn-add" data-add="tg-359" data-name="Parlante TG 359" type="button" aria-label="Agregar Parlante TG 359 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/tg-389.html" aria-label="Ver Parlante TG 389"><img src="img/tg-389.jpg" alt="Parlante TG 389" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Exteriores</div>
-        <h2 class="card-title"><a href="productos/tg-389.html">Parlante TG 389</a></h2>
-        <p>Sonido envolvente de 360&#176;, resistente a salpicaduras y bater&#237;a de 3 horas.</p>
-        <div class="price">50.000<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/tg-389.html">Ver detalle</a>
-        <button class="btn-add" data-add="tg-389" data-name="Parlante TG 389" type="button">Agregar</button>
+      <article class="product" data-id="tg-389" data-cat="audio" data-price="50000" data-name="parlante tg 389">
+        <a class="thumb" href="productos/tg-389.html" tabindex="-1" aria-hidden="true"><img src="img/tg-389.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/tg-389-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Exteriores</div>
+          <h3 class="card-title"><a href="productos/tg-389.html">Parlante TG 389</a></h3>
+          <p>Sonido envolvente de 360&#176;, resistente a salpicaduras y bater&#237;a de 3 horas.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$50.000<small>COP</small></div>
+            <button class="btn-add" data-add="tg-389" data-name="Parlante TG 389" type="button" aria-label="Agregar Parlante TG 389 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="accesorios">
-        <a class="thumb" href="productos/mousepad-jertech.html" aria-label="Ver Mousepad Jertech"><img src="img/mousepad.jpg" alt="Mousepad Jertech" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Accesorios &#183; Gaming</div>
-        <h2 class="card-title"><a href="productos/mousepad-jertech.html">Mousepad Jertech</a></h2>
-        <p>Superficie de microtextura, base de goma antideslizante y bordes cosidos.</p>
-        <div class="price">20.000<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/mousepad-jertech.html">Ver detalle</a>
-        <button class="btn-add" data-add="mousepad-jertech" data-name="Mousepad Jertech" type="button">Agregar</button>
+      <article class="product" data-id="mousepad-jertech" data-cat="accesorios" data-price="20000" data-name="mousepad jertech">
+        <a class="thumb" href="productos/mousepad-jertech.html" tabindex="-1" aria-hidden="true"><img src="img/mousepad.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/mousepad-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Accesorios &#183; Gaming</div>
+          <h3 class="card-title"><a href="productos/mousepad-jertech.html">Mousepad Jertech</a></h3>
+          <p>Superficie de microtextura, base de goma antideslizante y bordes cosidos.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$20.000<small>COP</small></div>
+            <button class="btn-add" data-add="mousepad-jertech" data-name="Mousepad Jertech" type="button" aria-label="Agregar Mousepad Jertech al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/parlante-okey-rgb.html" aria-label="Ver Parlante Okey RGB"><img src="img/parlante-okey-rgb.jpg" alt="Parlante Okey RGB" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Parlantes</div>
-        <h2 class="card-title"><a href="productos/parlante-okey-rgb.html">Parlante Okey RGB</a></h2>
-        <p>Parlante tipo cubo con luces RGB, radio FM, USB, microSD y entrada AUX.</p>
-        <div class="price">59.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/parlante-okey-rgb.html">Ver detalle</a>
-        <button class="btn-add" data-add="parlante-okey-rgb" data-name="Parlante Okey RGB" type="button">Agregar</button>
+      <article class="product" data-id="parlante-okey-rgb" data-cat="audio" data-price="59900" data-name="parlante okey rgb">
+        <a class="thumb" href="productos/parlante-okey-rgb.html" tabindex="-1" aria-hidden="true"><img src="img/parlante-okey-rgb.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/parlante-okey-rgb-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Parlantes</div>
+          <h3 class="card-title"><a href="productos/parlante-okey-rgb.html">Parlante Okey RGB</a></h3>
+          <p>Parlante tipo cubo con luces RGB, radio FM, USB, microSD y entrada AUX.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$59.900<small>COP</small></div>
+            <button class="btn-add" data-add="parlante-okey-rgb" data-name="Parlante Okey RGB" type="button" aria-label="Agregar Parlante Okey RGB al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/parlante-ducha.html" aria-label="Ver Parlante de Ducha Bluetooth"><img src="img/parlante-ducha.jpg" alt="Parlante de Ducha Bluetooth" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Parlantes</div>
-        <h2 class="card-title"><a href="productos/parlante-ducha.html">Parlante de Ducha Bluetooth</a></h2>
-        <p>Resistente al agua, con ventosa para fijarlo en azulejos o vidrio.</p>
-        <div class="price">44.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/parlante-ducha.html">Ver detalle</a>
-        <button class="btn-add" data-add="parlante-ducha" data-name="Parlante de Ducha Bluetooth" type="button">Agregar</button>
+      <article class="product" data-id="parlante-ducha" data-cat="audio" data-price="44900" data-name="parlante de ducha bluetooth">
+        <a class="thumb" href="productos/parlante-ducha.html" tabindex="-1" aria-hidden="true"><img src="img/parlante-ducha.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Parlantes</div>
+          <h3 class="card-title"><a href="productos/parlante-ducha.html">Parlante de Ducha Bluetooth</a></h3>
+          <p>Resistente al agua, con ventosa para fijarlo en azulejos o vidrio.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$44.900<small>COP</small></div>
+            <button class="btn-add" data-add="parlante-ducha" data-name="Parlante de Ducha Bluetooth" type="button" aria-label="Agregar Parlante de Ducha Bluetooth al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/parlante-karaoke.html" aria-label="Ver Parlante Karaoke con 2 Micr&#243;fonos"><img src="img/parlante-karaoke.jpg" alt="Parlante Karaoke con 2 Micr&#243;fonos" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Karaoke</div>
-        <h2 class="card-title"><a href="productos/parlante-karaoke.html">Parlante Karaoke con 2 Micr&#243;fonos</a></h2>
-        <p>Mini karaoke port&#225;til con 2 micr&#243;fonos inal&#225;mbricos y luces de colores.</p>
-        <div class="price">69.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/parlante-karaoke.html">Ver detalle</a>
-        <button class="btn-add" data-add="parlante-karaoke" data-name="Parlante Karaoke con 2 Micr&#243;fonos" type="button">Agregar</button>
+      <article class="product" data-id="parlante-karaoke" data-cat="audio" data-price="69900" data-name="parlante karaoke con 2 micr&#243;fonos">
+        <a class="thumb" href="productos/parlante-karaoke.html" tabindex="-1" aria-hidden="true"><img src="img/parlante-karaoke.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/parlante-karaoke-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Karaoke</div>
+          <h3 class="card-title"><a href="productos/parlante-karaoke.html">Parlante Karaoke con 2 Micr&#243;fonos</a></h3>
+          <p>Mini karaoke port&#225;til con 2 micr&#243;fonos inal&#225;mbricos y luces de colores.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$69.900<small>COP</small></div>
+            <button class="btn-add" data-add="parlante-karaoke" data-name="Parlante Karaoke con 2 Micr&#243;fonos" type="button" aria-label="Agregar Parlante Karaoke con 2 Micr&#243;fonos al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/lampara-parlante-y598.html" aria-label="Ver L&#225;mpara Parlante RGB Y598"><img src="img/lampara-parlante-y598.jpg" alt="L&#225;mpara Parlante RGB Y598" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Decoraci&#243;n</div>
-        <h2 class="card-title"><a href="productos/lampara-parlante-y598.html">L&#225;mpara Parlante RGB Y598</a></h2>
-        <p>L&#225;mpara de ambiente con parlante Bluetooth integrado y luces RGB.</p>
-        <div class="price">74.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/lampara-parlante-y598.html">Ver detalle</a>
-        <button class="btn-add" data-add="lampara-parlante-y598" data-name="L&#225;mpara Parlante RGB Y598" type="button">Agregar</button>
+      <article class="product" data-id="lampara-parlante-y598" data-cat="audio" data-price="74900" data-name="l&#225;mpara parlante rgb y598">
+        <a class="thumb" href="productos/lampara-parlante-y598.html" tabindex="-1" aria-hidden="true"><img src="img/lampara-parlante-y598.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/lampara-parlante-y598-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Decoraci&#243;n</div>
+          <h3 class="card-title"><a href="productos/lampara-parlante-y598.html">L&#225;mpara Parlante RGB Y598</a></h3>
+          <p>L&#225;mpara de ambiente con parlante Bluetooth integrado y luces RGB.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$74.900<small>COP</small></div>
+            <button class="btn-add" data-add="lampara-parlante-y598" data-name="L&#225;mpara Parlante RGB Y598" type="button" aria-label="Agregar L&#225;mpara Parlante RGB Y598 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/parlante-carro-retro.html" aria-label="Ver Parlante Carro Cl&#225;sico Retro"><img src="img/parlante-carro-retro.webp" alt="Parlante Carro Cl&#225;sico Retro" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Decoraci&#243;n</div>
-        <h2 class="card-title"><a href="productos/parlante-carro-retro.html">Parlante Carro Cl&#225;sico Retro</a></h2>
-        <p>Parlante Bluetooth de 10 W con forma de carro de los a&#241;os 50 y farolas iluminadas.</p>
-        <div class="price">119.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/parlante-carro-retro.html">Ver detalle</a>
-        <button class="btn-add" data-add="parlante-carro-retro" data-name="Parlante Carro Cl&#225;sico Retro" type="button">Agregar</button>
+      <article class="product" data-id="parlante-carro-retro" data-cat="audio" data-price="119900" data-name="parlante carro cl&#225;sico retro">
+        <a class="thumb" href="productos/parlante-carro-retro.html" tabindex="-1" aria-hidden="true"><img src="img/parlante-carro-retro.webp" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/parlante-carro-retro-2.webp" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Decoraci&#243;n</div>
+          <h3 class="card-title"><a href="productos/parlante-carro-retro.html">Parlante Carro Cl&#225;sico Retro</a></h3>
+          <p>Parlante Bluetooth de 10 W con forma de carro de los a&#241;os 50 y farolas iluminadas.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$119.900<small>COP</small></div>
+            <button class="btn-add" data-add="parlante-carro-retro" data-name="Parlante Carro Cl&#225;sico Retro" type="button" aria-label="Agregar Parlante Carro Cl&#225;sico Retro al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/parlante-tg-444.html" aria-label="Ver Parlante TG 444"><img src="img/parlante-tg-444.jpg" alt="Parlante TG 444" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Port&#225;til</div>
-        <h2 class="card-title"><a href="productos/parlante-tg-444.html">Parlante TG 444</a></h2>
-        <p>Parlante port&#225;til de la l&#237;nea TG, con Bluetooth y gran autonom&#237;a.</p>
-        <div class="price">59.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/parlante-tg-444.html">Ver detalle</a>
-        <button class="btn-add" data-add="parlante-tg-444" data-name="Parlante TG 444" type="button">Agregar</button>
+      <article class="product" data-id="parlante-tg-444" data-cat="audio" data-price="59900" data-name="parlante tg 444">
+        <a class="thumb" href="productos/parlante-tg-444.html" tabindex="-1" aria-hidden="true"><img src="img/parlante-tg-444.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Port&#225;til</div>
+          <h3 class="card-title"><a href="productos/parlante-tg-444.html">Parlante TG 444</a></h3>
+          <p>Parlante port&#225;til de la l&#237;nea TG, con Bluetooth y gran autonom&#237;a.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$59.900<small>COP</small></div>
+            <button class="btn-add" data-add="parlante-tg-444" data-name="Parlante TG 444" type="button" aria-label="Agregar Parlante TG 444 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/audifonos-f310.html" aria-label="Ver Aud&#237;fonos Inal&#225;mbricos F310"><img src="img/audifonos-f310.jpg" alt="Aud&#237;fonos Inal&#225;mbricos F310" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Inal&#225;mbrico</div>
-        <h2 class="card-title"><a href="productos/audifonos-f310.html">Aud&#237;fonos Inal&#225;mbricos F310</a></h2>
-        <p>Emparejamiento autom&#225;tico, controles t&#225;ctiles y estuche de carga compacto.</p>
-        <div class="price">69.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/audifonos-f310.html">Ver detalle</a>
-        <button class="btn-add" data-add="audifonos-f310" data-name="Aud&#237;fonos Inal&#225;mbricos F310" type="button">Agregar</button>
+      <article class="product" data-id="audifonos-f310" data-cat="audio" data-price="69900" data-name="aud&#237;fonos inal&#225;mbricos f310">
+        <a class="thumb" href="productos/audifonos-f310.html" tabindex="-1" aria-hidden="true"><img src="img/audifonos-f310.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/audifonos-f310-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Inal&#225;mbrico</div>
+          <h3 class="card-title"><a href="productos/audifonos-f310.html">Aud&#237;fonos Inal&#225;mbricos F310</a></h3>
+          <p>Emparejamiento autom&#225;tico, controles t&#225;ctiles y estuche de carga compacto.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$69.900<small>COP</small></div>
+            <button class="btn-add" data-add="audifonos-f310" data-name="Aud&#237;fonos Inal&#225;mbricos F310" type="button" aria-label="Agregar Aud&#237;fonos Inal&#225;mbricos F310 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/audifonos-f340.html" aria-label="Ver Aud&#237;fonos Inal&#225;mbricos F340"><img src="img/audifonos-f340.jpg" alt="Aud&#237;fonos Inal&#225;mbricos F340" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Inal&#225;mbrico</div>
-        <h2 class="card-title"><a href="productos/audifonos-f340.html">Aud&#237;fonos Inal&#225;mbricos F340</a></h2>
-        <p>Bluetooth 5.0, controles t&#225;ctiles multifunci&#243;n y micr&#243;fono para llamadas.</p>
-        <div class="price">79.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/audifonos-f340.html">Ver detalle</a>
-        <button class="btn-add" data-add="audifonos-f340" data-name="Aud&#237;fonos Inal&#225;mbricos F340" type="button">Agregar</button>
+      <article class="product" data-id="audifonos-f340" data-cat="audio" data-price="79900" data-name="aud&#237;fonos inal&#225;mbricos f340">
+        <a class="thumb" href="productos/audifonos-f340.html" tabindex="-1" aria-hidden="true"><img src="img/audifonos-f340.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/audifonos-f340-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Inal&#225;mbrico</div>
+          <h3 class="card-title"><a href="productos/audifonos-f340.html">Aud&#237;fonos Inal&#225;mbricos F340</a></h3>
+          <p>Bluetooth 5.0, controles t&#225;ctiles multifunci&#243;n y micr&#243;fono para llamadas.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$79.900<small>COP</small></div>
+            <button class="btn-add" data-add="audifonos-f340" data-name="Aud&#237;fonos Inal&#225;mbricos F340" type="button" aria-label="Agregar Aud&#237;fonos Inal&#225;mbricos F340 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/audifonos-deportivos.html" aria-label="Ver Aud&#237;fonos Deportivos Inal&#225;mbricos"><img src="img/audifonos-deportivos.jpg" alt="Aud&#237;fonos Deportivos Inal&#225;mbricos" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Deportivo</div>
-        <h2 class="card-title"><a href="productos/audifonos-deportivos.html">Aud&#237;fonos Deportivos Inal&#225;mbricos</a></h2>
-        <p>Bluetooth 5.3, alcance de hasta 15 m y de 5 a 6 horas de m&#250;sica.</p>
-        <div class="price">79.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/audifonos-deportivos.html">Ver detalle</a>
-        <button class="btn-add" data-add="audifonos-deportivos" data-name="Aud&#237;fonos Deportivos Inal&#225;mbricos" type="button">Agregar</button>
+      <article class="product" data-id="audifonos-deportivos" data-cat="audio" data-price="79900" data-name="aud&#237;fonos deportivos inal&#225;mbricos">
+        <a class="thumb" href="productos/audifonos-deportivos.html" tabindex="-1" aria-hidden="true"><img src="img/audifonos-deportivos.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/audifonos-deportivos-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Deportivo</div>
+          <h3 class="card-title"><a href="productos/audifonos-deportivos.html">Aud&#237;fonos Deportivos Inal&#225;mbricos</a></h3>
+          <p>Bluetooth 5.3, alcance de hasta 15 m y de 5 a 6 horas de m&#250;sica.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$79.900<small>COP</small></div>
+            <button class="btn-add" data-add="audifonos-deportivos" data-name="Aud&#237;fonos Deportivos Inal&#225;mbricos" type="button" aria-label="Agregar Aud&#237;fonos Deportivos Inal&#225;mbricos al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/audifonos-f9-powerbank.html" aria-label="Ver Aud&#237;fonos F9 con Power Bank"><img src="img/audifonos-f9-powerbank.jpg" alt="Aud&#237;fonos F9 con Power Bank" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Inal&#225;mbrico</div>
-        <h2 class="card-title"><a href="productos/audifonos-f9-powerbank.html">Aud&#237;fonos F9 con Power Bank</a></h2>
-        <p>True Wireless, IPX5 para deporte y estuche que sirve de bater&#237;a externa.</p>
-        <div class="price">54.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/audifonos-f9-powerbank.html">Ver detalle</a>
-        <button class="btn-add" data-add="audifonos-f9-powerbank" data-name="Aud&#237;fonos F9 con Power Bank" type="button">Agregar</button>
+      <article class="product" data-id="audifonos-f9-powerbank" data-cat="audio" data-price="54900" data-name="aud&#237;fonos f9 con power bank">
+        <a class="thumb" href="productos/audifonos-f9-powerbank.html" tabindex="-1" aria-hidden="true"><img src="img/audifonos-f9-powerbank.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Inal&#225;mbrico</div>
+          <h3 class="card-title"><a href="productos/audifonos-f9-powerbank.html">Aud&#237;fonos F9 con Power Bank</a></h3>
+          <p>True Wireless, IPX5 para deporte y estuche que sirve de bater&#237;a externa.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$54.900<small>COP</small></div>
+            <button class="btn-add" data-add="audifonos-f9-powerbank" data-name="Aud&#237;fonos F9 con Power Bank" type="button" aria-label="Agregar Aud&#237;fonos F9 con Power Bank al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/gafas-bluetooth.html" aria-label="Ver Gafas con Aud&#237;fonos Bluetooth"><img src="img/gafas-bluetooth.jpg" alt="Gafas con Aud&#237;fonos Bluetooth" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Innovaci&#243;n</div>
-        <h2 class="card-title"><a href="productos/gafas-bluetooth.html">Gafas con Aud&#237;fonos Bluetooth</a></h2>
-        <p>Gafas livianas con aud&#237;fonos integrados para m&#250;sica y llamadas.</p>
-        <div class="price">84.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/gafas-bluetooth.html">Ver detalle</a>
-        <button class="btn-add" data-add="gafas-bluetooth" data-name="Gafas con Aud&#237;fonos Bluetooth" type="button">Agregar</button>
+      <article class="product" data-id="gafas-bluetooth" data-cat="audio" data-price="84900" data-name="gafas con aud&#237;fonos bluetooth">
+        <a class="thumb" href="productos/gafas-bluetooth.html" tabindex="-1" aria-hidden="true"><img src="img/gafas-bluetooth.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/gafas-bluetooth-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Innovaci&#243;n</div>
+          <h3 class="card-title"><a href="productos/gafas-bluetooth.html">Gafas con Aud&#237;fonos Bluetooth</a></h3>
+          <p>Gafas livianas con aud&#237;fonos integrados para m&#250;sica y llamadas.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$84.900<small>COP</small></div>
+            <button class="btn-add" data-add="gafas-bluetooth" data-name="Gafas con Aud&#237;fonos Bluetooth" type="button" aria-label="Agregar Gafas con Aud&#237;fonos Bluetooth al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/diadema-kg100.html" aria-label="Ver Diadema Gamer Movisun KG100"><img src="img/diadema-kg100.jpg" alt="Diadema Gamer Movisun KG100" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Gaming</div>
-        <h2 class="card-title"><a href="productos/diadema-kg100.html">Diadema Gamer Movisun KG100</a></h2>
-        <p>Over-ear para gamers, con micr&#243;fono omnidireccional y sonido envolvente.</p>
-        <div class="price">109.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/diadema-kg100.html">Ver detalle</a>
-        <button class="btn-add" data-add="diadema-kg100" data-name="Diadema Gamer Movisun KG100" type="button">Agregar</button>
+      <article class="product" data-id="diadema-kg100" data-cat="audio" data-price="109900" data-name="diadema gamer movisun kg100">
+        <a class="thumb" href="productos/diadema-kg100.html" tabindex="-1" aria-hidden="true"><img src="img/diadema-kg100.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/diadema-kg100-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Gaming</div>
+          <h3 class="card-title"><a href="productos/diadema-kg100.html">Diadema Gamer Movisun KG100</a></h3>
+          <p>Over-ear para gamers, con micr&#243;fono omnidireccional y sonido envolvente.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$109.900<small>COP</small></div>
+            <button class="btn-add" data-add="diadema-kg100" data-name="Diadema Gamer Movisun KG100" type="button" aria-label="Agregar Diadema Gamer Movisun KG100 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/diadema-g61.html" aria-label="Ver Diadema Gamer RGB G61"><img src="img/diadema-g61.jpg" alt="Diadema Gamer RGB G61" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Gaming</div>
-        <h2 class="card-title"><a href="productos/diadema-g61.html">Diadema Gamer RGB G61</a></h2>
-        <p>Luces RGB, micr&#243;fono flexible y almohadillas acolchadas.</p>
-        <div class="price">104.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/diadema-g61.html">Ver detalle</a>
-        <button class="btn-add" data-add="diadema-g61" data-name="Diadema Gamer RGB G61" type="button">Agregar</button>
+      <article class="product" data-id="diadema-g61" data-cat="audio" data-price="104900" data-name="diadema gamer rgb g61">
+        <a class="thumb" href="productos/diadema-g61.html" tabindex="-1" aria-hidden="true"><img src="img/diadema-g61.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/diadema-g61-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Gaming</div>
+          <h3 class="card-title"><a href="productos/diadema-g61.html">Diadema Gamer RGB G61</a></h3>
+          <p>Luces RGB, micr&#243;fono flexible y almohadillas acolchadas.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$104.900<small>COP</small></div>
+            <button class="btn-add" data-add="diadema-g61" data-name="Diadema Gamer RGB G61" type="button" aria-label="Agregar Diadema Gamer RGB G61 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="relojes">
-        <a class="thumb" href="productos/combo-smartwatch-jl19.html" aria-label="Ver Combo Smartwatch JL19 Ultra 2 + Aud&#237;fonos"><img src="img/combo-smartwatch-jl19.jpg" alt="Combo Smartwatch JL19 Ultra 2 + Aud&#237;fonos" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Relojes &#183; Combo</div>
-        <h2 class="card-title"><a href="productos/combo-smartwatch-jl19.html">Combo Smartwatch JL19 Ultra 2 + Aud&#237;fonos</a></h2>
-        <p>Pantalla de 2,3&quot;, llamadas Bluetooth, 7 correas y aud&#237;fonos inal&#225;mbricos.</p>
-        <div class="price">104.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/combo-smartwatch-jl19.html">Ver detalle</a>
-        <button class="btn-add" data-add="combo-smartwatch-jl19" data-name="Combo Smartwatch JL19 Ultra 2 + Aud&#237;fonos" type="button">Agregar</button>
+      <article class="product" data-id="combo-smartwatch-jl19" data-cat="relojes" data-price="104900" data-name="combo smartwatch jl19 ultra 2 + aud&#237;fonos">
+        <a class="thumb" href="productos/combo-smartwatch-jl19.html" tabindex="-1" aria-hidden="true"><img src="img/combo-smartwatch-jl19.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/combo-smartwatch-jl19-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Relojes &#183; Combo</div>
+          <h3 class="card-title"><a href="productos/combo-smartwatch-jl19.html">Combo Smartwatch JL19 Ultra 2 + Aud&#237;fonos</a></h3>
+          <p>Pantalla de 2,3&quot;, llamadas Bluetooth, 7 correas y aud&#237;fonos inal&#225;mbricos.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$104.900<small>COP</small></div>
+            <button class="btn-add" data-add="combo-smartwatch-jl19" data-name="Combo Smartwatch JL19 Ultra 2 + Aud&#237;fonos" type="button" aria-label="Agregar Combo Smartwatch JL19 Ultra 2 + Aud&#237;fonos al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="relojes">
-        <a class="thumb" href="productos/smartwatch-9-mini.html" aria-label="Ver Smartwatch 9 Mini AMOLED"><img src="img/smartwatch-9-mini.jpg" alt="Smartwatch 9 Mini AMOLED" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Relojes &#183; Smartwatch</div>
-        <h2 class="card-title"><a href="productos/smartwatch-9-mini.html">Smartwatch 9 Mini AMOLED</a></h2>
-        <p>Compacto de 38 mm con pantalla AMOLED de 1,75&quot; y colores vivos.</p>
-        <div class="price">139.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/smartwatch-9-mini.html">Ver detalle</a>
-        <button class="btn-add" data-add="smartwatch-9-mini" data-name="Smartwatch 9 Mini AMOLED" type="button">Agregar</button>
+      <article class="product" data-id="smartwatch-9-mini" data-cat="relojes" data-price="139900" data-name="smartwatch 9 mini amoled">
+        <a class="thumb" href="productos/smartwatch-9-mini.html" tabindex="-1" aria-hidden="true"><img src="img/smartwatch-9-mini.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/smartwatch-9-mini-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Relojes &#183; Smartwatch</div>
+          <h3 class="card-title"><a href="productos/smartwatch-9-mini.html">Smartwatch 9 Mini AMOLED</a></h3>
+          <p>Compacto de 38 mm con pantalla AMOLED de 1,75&quot; y colores vivos.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$139.900<small>COP</small></div>
+            <button class="btn-add" data-add="smartwatch-9-mini" data-name="Smartwatch 9 Mini AMOLED" type="button" aria-label="Agregar Smartwatch 9 Mini AMOLED al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="relojes">
-        <a class="thumb" href="productos/smartwatch-iw10-ultra.html" aria-label="Ver Smartwatch IW10 Ultra"><img src="img/smartwatch-iw10-ultra.jpg" alt="Smartwatch IW10 Ultra" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Relojes &#183; Smartwatch</div>
-        <h2 class="card-title"><a href="productos/smartwatch-iw10-ultra.html">Smartwatch IW10 Ultra</a></h2>
-        <p>Pantalla HD de 2,02&quot;, llamadas, NFC y carga inal&#225;mbrica.</p>
-        <div class="price">199.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/smartwatch-iw10-ultra.html">Ver detalle</a>
-        <button class="btn-add" data-add="smartwatch-iw10-ultra" data-name="Smartwatch IW10 Ultra" type="button">Agregar</button>
+      <article class="product" data-id="smartwatch-iw10-ultra" data-cat="relojes" data-price="199900" data-name="smartwatch iw10 ultra">
+        <a class="thumb" href="productos/smartwatch-iw10-ultra.html" tabindex="-1" aria-hidden="true"><img src="img/smartwatch-iw10-ultra.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/smartwatch-iw10-ultra-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Relojes &#183; Smartwatch</div>
+          <h3 class="card-title"><a href="productos/smartwatch-iw10-ultra.html">Smartwatch IW10 Ultra</a></h3>
+          <p>Pantalla HD de 2,02&quot;, llamadas, NFC y carga inal&#225;mbrica.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$199.900<small>COP</small></div>
+            <button class="btn-add" data-add="smartwatch-iw10-ultra" data-name="Smartwatch IW10 Ultra" type="button" aria-label="Agregar Smartwatch IW10 Ultra al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="carga">
-        <a class="thumb" href="productos/cargador-3en1-plegable.html" aria-label="Ver Cargador Inal&#225;mbrico Plegable 3 en 1"><img src="img/cargador-3en1-plegable.jpg" alt="Cargador Inal&#225;mbrico Plegable 3 en 1" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Carga &#183; Inal&#225;mbrica</div>
-        <h2 class="card-title"><a href="productos/cargador-3en1-plegable.html">Cargador Inal&#225;mbrico Plegable 3 en 1</a></h2>
-        <p>Carga celular, reloj y aud&#237;fonos a la vez; se pliega para viajar.</p>
-        <div class="price">124.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/cargador-3en1-plegable.html">Ver detalle</a>
-        <button class="btn-add" data-add="cargador-3en1-plegable" data-name="Cargador Inal&#225;mbrico Plegable 3 en 1" type="button">Agregar</button>
+      <article class="product" data-id="cargador-3en1-plegable" data-cat="carga" data-price="124900" data-name="cargador inal&#225;mbrico plegable 3 en 1">
+        <a class="thumb" href="productos/cargador-3en1-plegable.html" tabindex="-1" aria-hidden="true"><img src="img/cargador-3en1-plegable.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/cargador-3en1-plegable-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Inal&#225;mbrica</div>
+          <h3 class="card-title"><a href="productos/cargador-3en1-plegable.html">Cargador Inal&#225;mbrico Plegable 3 en 1</a></h3>
+          <p>Carga celular, reloj y aud&#237;fonos a la vez; se pliega para viajar.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$124.900<small>COP</small></div>
+            <button class="btn-add" data-add="cargador-3en1-plegable" data-name="Cargador Inal&#225;mbrico Plegable 3 en 1" type="button" aria-label="Agregar Cargador Inal&#225;mbrico Plegable 3 en 1 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="carga">
-        <a class="thumb" href="productos/cargador-magnetico-15w.html" aria-label="Ver Cargador Magn&#233;tico Inal&#225;mbrico 15 W"><img src="img/cargador-magnetico-15w.jpg" alt="Cargador Magn&#233;tico Inal&#225;mbrico 15 W" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Carga &#183; Inal&#225;mbrica</div>
-        <h2 class="card-title"><a href="productos/cargador-magnetico-15w.html">Cargador Magn&#233;tico Inal&#225;mbrico 15 W</a></h2>
-        <p>Carga magn&#233;tica de 15 W compatible con iPhone MagSafe.</p>
-        <div class="price">79.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/cargador-magnetico-15w.html">Ver detalle</a>
-        <button class="btn-add" data-add="cargador-magnetico-15w" data-name="Cargador Magn&#233;tico Inal&#225;mbrico 15 W" type="button">Agregar</button>
+      <article class="product" data-id="cargador-magnetico-15w" data-cat="carga" data-price="79900" data-name="cargador magn&#233;tico inal&#225;mbrico 15 w">
+        <a class="thumb" href="productos/cargador-magnetico-15w.html" tabindex="-1" aria-hidden="true"><img src="img/cargador-magnetico-15w.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/cargador-magnetico-15w-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Inal&#225;mbrica</div>
+          <h3 class="card-title"><a href="productos/cargador-magnetico-15w.html">Cargador Magn&#233;tico Inal&#225;mbrico 15 W</a></h3>
+          <p>Carga magn&#233;tica de 15 W compatible con iPhone MagSafe.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$79.900<small>COP</small></div>
+            <button class="btn-add" data-add="cargador-magnetico-15w" data-name="Cargador Magn&#233;tico Inal&#225;mbrico 15 W" type="button" aria-label="Agregar Cargador Magn&#233;tico Inal&#225;mbrico 15 W al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="carga">
-        <a class="thumb" href="productos/cargador-carro-66w.html" aria-label="Ver Cargador para Carro 4 en 1 66 W"><img src="img/cargador-carro-66w.jpg" alt="Cargador para Carro 4 en 1 66 W" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Carga &#183; Carro</div>
-        <h2 class="card-title"><a href="productos/cargador-carro-66w.html">Cargador para Carro 4 en 1 66 W</a></h2>
-        <p>Carga r&#225;pida de 66 W, cable retr&#225;ctil y pantalla de voltaje.</p>
-        <div class="price">119.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/cargador-carro-66w.html">Ver detalle</a>
-        <button class="btn-add" data-add="cargador-carro-66w" data-name="Cargador para Carro 4 en 1 66 W" type="button">Agregar</button>
+      <article class="product" data-id="cargador-carro-66w" data-cat="carga" data-price="119900" data-name="cargador para carro 4 en 1 66 w">
+        <a class="thumb" href="productos/cargador-carro-66w.html" tabindex="-1" aria-hidden="true"><img src="img/cargador-carro-66w.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/cargador-carro-66w-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Carro</div>
+          <h3 class="card-title"><a href="productos/cargador-carro-66w.html">Cargador para Carro 4 en 1 66 W</a></h3>
+          <p>Carga r&#225;pida de 66 W, cable retr&#225;ctil y pantalla de voltaje.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$119.900<small>COP</small></div>
+            <button class="btn-add" data-add="cargador-carro-66w" data-name="Cargador para Carro 4 en 1 66 W" type="button" aria-label="Agregar Cargador para Carro 4 en 1 66 W al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="carga">
-        <a class="thumb" href="productos/cargador-120w-4-puertos.html" aria-label="Ver Cargador de Pared 120 W 4 Puertos"><img src="img/cargador-120w-4-puertos.jpg" alt="Cargador de Pared 120 W 4 Puertos" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Carga &#183; Pared</div>
-        <h2 class="card-title"><a href="productos/cargador-120w-4-puertos.html">Cargador de Pared 120 W 4 Puertos</a></h2>
-        <p>Carga 4 dispositivos a la vez: 2 USB-A y 2 USB-C.</p>
-        <div class="price">59.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/cargador-120w-4-puertos.html">Ver detalle</a>
-        <button class="btn-add" data-add="cargador-120w-4-puertos" data-name="Cargador de Pared 120 W 4 Puertos" type="button">Agregar</button>
+      <article class="product" data-id="cargador-120w-4-puertos" data-cat="carga" data-price="59900" data-name="cargador de pared 120 w 4 puertos">
+        <a class="thumb" href="productos/cargador-120w-4-puertos.html" tabindex="-1" aria-hidden="true"><img src="img/cargador-120w-4-puertos.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/cargador-120w-4-puertos-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Pared</div>
+          <h3 class="card-title"><a href="productos/cargador-120w-4-puertos.html">Cargador de Pared 120 W 4 Puertos</a></h3>
+          <p>Carga 4 dispositivos a la vez: 2 USB-A y 2 USB-C.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$59.900<small>COP</small></div>
+            <button class="btn-add" data-add="cargador-120w-4-puertos" data-name="Cargador de Pared 120 W 4 Puertos" type="button" aria-label="Agregar Cargador de Pared 120 W 4 Puertos al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="carga">
-        <a class="thumb" href="productos/cargador-inalambrico-3en1.html" aria-label="Ver Cargador Inal&#225;mbrico 3 en 1"><img src="img/cargador-inalambrico-3en1.jpg" alt="Cargador Inal&#225;mbrico 3 en 1" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Carga &#183; Inal&#225;mbrica</div>
-        <h2 class="card-title"><a href="productos/cargador-inalambrico-3en1.html">Cargador Inal&#225;mbrico 3 en 1</a></h2>
-        <p>Base magn&#233;tica para celular, reloj y aud&#237;fonos con indicador LED.</p>
-        <div class="price">64.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/cargador-inalambrico-3en1.html">Ver detalle</a>
-        <button class="btn-add" data-add="cargador-inalambrico-3en1" data-name="Cargador Inal&#225;mbrico 3 en 1" type="button">Agregar</button>
+      <article class="product" data-id="cargador-inalambrico-3en1" data-cat="carga" data-price="64900" data-name="cargador inal&#225;mbrico 3 en 1">
+        <a class="thumb" href="productos/cargador-inalambrico-3en1.html" tabindex="-1" aria-hidden="true"><img src="img/cargador-inalambrico-3en1.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/cargador-inalambrico-3en1-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Inal&#225;mbrica</div>
+          <h3 class="card-title"><a href="productos/cargador-inalambrico-3en1.html">Cargador Inal&#225;mbrico 3 en 1</a></h3>
+          <p>Base magn&#233;tica para celular, reloj y aud&#237;fonos con indicador LED.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$64.900<small>COP</small></div>
+            <button class="btn-add" data-add="cargador-inalambrico-3en1" data-name="Cargador Inal&#225;mbrico 3 en 1" type="button" aria-label="Agregar Cargador Inal&#225;mbrico 3 en 1 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="carga">
-        <a class="thumb" href="productos/power-bank-solar-20000.html" aria-label="Ver Power Bank Solar 20.000 mAh"><img src="img/power-bank-solar-20000.jpg" alt="Power Bank Solar 20.000 mAh" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Carga &#183; Port&#225;til</div>
-        <h2 class="card-title"><a href="productos/power-bank-solar-20000.html">Power Bank Solar 20.000 mAh</a></h2>
-        <p>Bater&#237;a port&#225;til con panel solar y 4 cables integrados.</p>
-        <div class="price">139.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/power-bank-solar-20000.html">Ver detalle</a>
-        <button class="btn-add" data-add="power-bank-solar-20000" data-name="Power Bank Solar 20.000 mAh" type="button">Agregar</button>
+      <article class="product" data-id="power-bank-solar-20000" data-cat="carga" data-price="139900" data-name="power bank solar 20.000 mah">
+        <a class="thumb" href="productos/power-bank-solar-20000.html" tabindex="-1" aria-hidden="true"><img src="img/power-bank-solar-20000.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/power-bank-solar-20000-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Port&#225;til</div>
+          <h3 class="card-title"><a href="productos/power-bank-solar-20000.html">Power Bank Solar 20.000 mAh</a></h3>
+          <p>Bater&#237;a port&#225;til con panel solar y 4 cables integrados.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$139.900<small>COP</small></div>
+            <button class="btn-add" data-add="power-bank-solar-20000" data-name="Power Bank Solar 20.000 mAh" type="button" aria-label="Agregar Power Bank Solar 20.000 mAh al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="carga">
-        <a class="thumb" href="productos/power-bank-ag3.html" aria-label="Ver Power Bank AG3 20.000 mAh"><img src="img/power-bank-ag3.jpg" alt="Power Bank AG3 20.000 mAh" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Carga &#183; Port&#225;til</div>
-        <h2 class="card-title"><a href="productos/power-bank-ag3.html">Power Bank AG3 20.000 mAh</a></h2>
-        <p>Bater&#237;a port&#225;til de 20.000 mAh para varias cargas del celular.</p>
-        <div class="price">84.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/power-bank-ag3.html">Ver detalle</a>
-        <button class="btn-add" data-add="power-bank-ag3" data-name="Power Bank AG3 20.000 mAh" type="button">Agregar</button>
+      <article class="product" data-id="power-bank-ag3" data-cat="carga" data-price="84900" data-name="power bank ag3 20.000 mah">
+        <a class="thumb" href="productos/power-bank-ag3.html" tabindex="-1" aria-hidden="true"><img src="img/power-bank-ag3.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/power-bank-ag3-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Port&#225;til</div>
+          <h3 class="card-title"><a href="productos/power-bank-ag3.html">Power Bank AG3 20.000 mAh</a></h3>
+          <p>Bater&#237;a port&#225;til de 20.000 mAh para varias cargas del celular.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$84.900<small>COP</small></div>
+            <button class="btn-add" data-add="power-bank-ag3" data-name="Power Bank AG3 20.000 mAh" type="button" aria-label="Agregar Power Bank AG3 20.000 mAh al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="accesorios">
-        <a class="thumb" href="productos/soporte-carro-s03.html" aria-label="Ver Soporte de Celular para Carro S03"><img src="img/soporte-carro-s03.jpg" alt="Soporte de Celular para Carro S03" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Accesorios &#183; Carro</div>
-        <h2 class="card-title"><a href="productos/soporte-carro-s03.html">Soporte de Celular para Carro S03</a></h2>
-        <p>Ventosa de gel lavable, brazo extensible y liberaci&#243;n con una mano.</p>
-        <div class="price">49.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/soporte-carro-s03.html">Ver detalle</a>
-        <button class="btn-add" data-add="soporte-carro-s03" data-name="Soporte de Celular para Carro S03" type="button">Agregar</button>
+      <article class="product" data-id="soporte-carro-s03" data-cat="accesorios" data-price="49900" data-name="soporte de celular para carro s03">
+        <a class="thumb" href="productos/soporte-carro-s03.html" tabindex="-1" aria-hidden="true"><img src="img/soporte-carro-s03.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/soporte-carro-s03-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Accesorios &#183; Carro</div>
+          <h3 class="card-title"><a href="productos/soporte-carro-s03.html">Soporte de Celular para Carro S03</a></h3>
+          <p>Ventosa de gel lavable, brazo extensible y liberaci&#243;n con una mano.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$49.900<small>COP</small></div>
+            <button class="btn-add" data-add="soporte-carro-s03" data-name="Soporte de Celular para Carro S03" type="button" aria-label="Agregar Soporte de Celular para Carro S03 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="accesorios">
-        <a class="thumb" href="productos/soporte-moto-doble.html" aria-label="Ver Soporte de Celular para Moto Doble Brazo"><img src="img/soporte-moto-doble.jpg" alt="Soporte de Celular para Moto Doble Brazo" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Accesorios &#183; Moto</div>
-        <h2 class="card-title"><a href="productos/soporte-moto-doble.html">Soporte de Celular para Moto Doble Brazo</a></h2>
-        <p>Soporte de brazo doble para usar el GPS del celular en la moto.</p>
-        <div class="price">44.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/soporte-moto-doble.html">Ver detalle</a>
-        <button class="btn-add" data-add="soporte-moto-doble" data-name="Soporte de Celular para Moto Doble Brazo" type="button">Agregar</button>
+      <article class="product" data-id="soporte-moto-doble" data-cat="accesorios" data-price="44900" data-name="soporte de celular para moto doble brazo">
+        <a class="thumb" href="productos/soporte-moto-doble.html" tabindex="-1" aria-hidden="true"><img src="img/soporte-moto-doble.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Accesorios &#183; Moto</div>
+          <h3 class="card-title"><a href="productos/soporte-moto-doble.html">Soporte de Celular para Moto Doble Brazo</a></h3>
+          <p>Soporte de brazo doble para usar el GPS del celular en la moto.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$44.900<small>COP</small></div>
+            <button class="btn-add" data-add="soporte-moto-doble" data-name="Soporte de Celular para Moto Doble Brazo" type="button" aria-label="Agregar Soporte de Celular para Moto Doble Brazo al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="audio">
-        <a class="thumb" href="productos/microfono-inalambrico.html" aria-label="Ver Micr&#243;fono Inal&#225;mbrico para Celular"><img src="img/microfono-inalambrico.jpg" alt="Micr&#243;fono Inal&#225;mbrico para Celular" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Audio &#183; Creadores</div>
-        <h2 class="card-title"><a href="productos/microfono-inalambrico.html">Micr&#243;fono Inal&#225;mbrico para Celular</a></h2>
-        <p>Micr&#243;fono de solapa tipo C con reducci&#243;n de ruido y 20 m de alcance.</p>
-        <div class="price">49.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/microfono-inalambrico.html">Ver detalle</a>
-        <button class="btn-add" data-add="microfono-inalambrico" data-name="Micr&#243;fono Inal&#225;mbrico para Celular" type="button">Agregar</button>
+      <article class="product" data-id="microfono-inalambrico" data-cat="audio" data-price="49900" data-name="micr&#243;fono inal&#225;mbrico para celular">
+        <a class="thumb" href="productos/microfono-inalambrico.html" tabindex="-1" aria-hidden="true"><img src="img/microfono-inalambrico.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/microfono-inalambrico-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Creadores</div>
+          <h3 class="card-title"><a href="productos/microfono-inalambrico.html">Micr&#243;fono Inal&#225;mbrico para Celular</a></h3>
+          <p>Micr&#243;fono de solapa tipo C con reducci&#243;n de ruido y 20 m de alcance.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$49.900<small>COP</small></div>
+            <button class="btn-add" data-add="microfono-inalambrico" data-name="Micr&#243;fono Inal&#225;mbrico para Celular" type="button" aria-label="Agregar Micr&#243;fono Inal&#225;mbrico para Celular al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="accesorios">
-        <a class="thumb" href="productos/combo-teclado-mouse-t25.html" aria-label="Ver Combo Teclado y Mouse Gamer RGB T25"><img src="img/combo-teclado-mouse-t25.jpg" alt="Combo Teclado y Mouse Gamer RGB T25" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Accesorios &#183; Gaming</div>
-        <h2 class="card-title"><a href="productos/combo-teclado-mouse-t25.html">Combo Teclado y Mouse Gamer RGB T25</a></h2>
-        <p>Teclado y mouse al&#225;mbricos con iluminaci&#243;n RGB arco&#237;ris.</p>
-        <div class="price">109.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/combo-teclado-mouse-t25.html">Ver detalle</a>
-        <button class="btn-add" data-add="combo-teclado-mouse-t25" data-name="Combo Teclado y Mouse Gamer RGB T25" type="button">Agregar</button>
+      <article class="product" data-id="combo-teclado-mouse-t25" data-cat="accesorios" data-price="109900" data-name="combo teclado y mouse gamer rgb t25">
+        <a class="thumb" href="productos/combo-teclado-mouse-t25.html" tabindex="-1" aria-hidden="true"><img src="img/combo-teclado-mouse-t25.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/combo-teclado-mouse-t25-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Accesorios &#183; Gaming</div>
+          <h3 class="card-title"><a href="productos/combo-teclado-mouse-t25.html">Combo Teclado y Mouse Gamer RGB T25</a></h3>
+          <p>Teclado y mouse al&#225;mbricos con iluminaci&#243;n RGB arco&#237;ris.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$109.900<small>COP</small></div>
+            <button class="btn-add" data-add="combo-teclado-mouse-t25" data-name="Combo Teclado y Mouse Gamer RGB T25" type="button" aria-label="Agregar Combo Teclado y Mouse Gamer RGB T25 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="iluminacion">
-        <a class="thumb" href="productos/mini-aro-luz.html" aria-label="Ver Mini Aro de Luz Recargable"><img src="img/mini-aro-luz.jpg" alt="Mini Aro de Luz Recargable" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Iluminaci&#243;n &#183; Selfies</div>
-        <h2 class="card-title"><a href="productos/mini-aro-luz.html">Mini Aro de Luz Recargable</a></h2>
-        <p>Aro LED de clip para celular o tablet, con 3 niveles de brillo.</p>
-        <div class="price">49.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/mini-aro-luz.html">Ver detalle</a>
-        <button class="btn-add" data-add="mini-aro-luz" data-name="Mini Aro de Luz Recargable" type="button">Agregar</button>
+      <article class="product" data-id="mini-aro-luz" data-cat="iluminacion" data-price="49900" data-name="mini aro de luz recargable">
+        <a class="thumb" href="productos/mini-aro-luz.html" tabindex="-1" aria-hidden="true"><img src="img/mini-aro-luz.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/mini-aro-luz-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Iluminaci&#243;n &#183; Selfies</div>
+          <h3 class="card-title"><a href="productos/mini-aro-luz.html">Mini Aro de Luz Recargable</a></h3>
+          <p>Aro LED de clip para celular o tablet, con 3 niveles de brillo.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$49.900<small>COP</small></div>
+            <button class="btn-add" data-add="mini-aro-luz" data-name="Mini Aro de Luz Recargable" type="button" aria-label="Agregar Mini Aro de Luz Recargable al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="iluminacion">
-        <a class="thumb" href="productos/aro-luz-33-tripode.html" aria-label="Ver Aro de Luz RGB 33 cm con Tr&#237;pode"><img src="img/aro-luz-33-tripode.webp" alt="Aro de Luz RGB 33 cm con Tr&#237;pode" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Iluminaci&#243;n &#183; Creadores</div>
-        <h2 class="card-title"><a href="productos/aro-luz-33-tripode.html">Aro de Luz RGB 33 cm con Tr&#237;pode</a></h2>
-        <p>Aro RGB de 33 cm con tr&#237;pode de 2 m y soporte para celular.</p>
-        <div class="price">79.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/aro-luz-33-tripode.html">Ver detalle</a>
-        <button class="btn-add" data-add="aro-luz-33-tripode" data-name="Aro de Luz RGB 33 cm con Tr&#237;pode" type="button">Agregar</button>
+      <article class="product" data-id="aro-luz-33-tripode" data-cat="iluminacion" data-price="79900" data-name="aro de luz rgb 33 cm con tr&#237;pode">
+        <a class="thumb" href="productos/aro-luz-33-tripode.html" tabindex="-1" aria-hidden="true"><img src="img/aro-luz-33-tripode.webp" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/aro-luz-33-tripode-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Iluminaci&#243;n &#183; Creadores</div>
+          <h3 class="card-title"><a href="productos/aro-luz-33-tripode.html">Aro de Luz RGB 33 cm con Tr&#237;pode</a></h3>
+          <p>Aro RGB de 33 cm con tr&#237;pode de 2 m y soporte para celular.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$79.900<small>COP</small></div>
+            <button class="btn-add" data-add="aro-luz-33-tripode" data-name="Aro de Luz RGB 33 cm con Tr&#237;pode" type="button" aria-label="Agregar Aro de Luz RGB 33 cm con Tr&#237;pode al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="iluminacion">
-        <a class="thumb" href="productos/tira-led-bluetooth-5m.html" aria-label="Ver Tira LED RGB Bluetooth 5 m"><img src="img/tira-led-bluetooth-5m.jpg" alt="Tira LED RGB Bluetooth 5 m" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Iluminaci&#243;n &#183; Ambiente</div>
-        <h2 class="card-title"><a href="productos/tira-led-bluetooth-5m.html">Tira LED RGB Bluetooth 5 m</a></h2>
-        <p>16 millones de colores controlados desde el celular, por USB.</p>
-        <div class="price">74.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/tira-led-bluetooth-5m.html">Ver detalle</a>
-        <button class="btn-add" data-add="tira-led-bluetooth-5m" data-name="Tira LED RGB Bluetooth 5 m" type="button">Agregar</button>
+      <article class="product" data-id="tira-led-bluetooth-5m" data-cat="iluminacion" data-price="74900" data-name="tira led rgb bluetooth 5 m">
+        <a class="thumb" href="productos/tira-led-bluetooth-5m.html" tabindex="-1" aria-hidden="true"><img src="img/tira-led-bluetooth-5m.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/tira-led-bluetooth-5m-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Iluminaci&#243;n &#183; Ambiente</div>
+          <h3 class="card-title"><a href="productos/tira-led-bluetooth-5m.html">Tira LED RGB Bluetooth 5 m</a></h3>
+          <p>16 millones de colores controlados desde el celular, por USB.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$74.900<small>COP</small></div>
+            <button class="btn-add" data-add="tira-led-bluetooth-5m" data-name="Tira LED RGB Bluetooth 5 m" type="button" aria-label="Agregar Tira LED RGB Bluetooth 5 m al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="iluminacion">
-        <a class="thumb" href="productos/tira-led-10m.html" aria-label="Ver Tira LED RGB 10 m con Control"><img src="img/tira-led-10m.jpg" alt="Tira LED RGB 10 m con Control" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Iluminaci&#243;n &#183; Ambiente</div>
-        <h2 class="card-title"><a href="productos/tira-led-10m.html">Tira LED RGB 10 m con Control</a></h2>
-        <p>10 metros de luz RGB con control para cambiar colores.</p>
-        <div class="price">64.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/tira-led-10m.html">Ver detalle</a>
-        <button class="btn-add" data-add="tira-led-10m" data-name="Tira LED RGB 10 m con Control" type="button">Agregar</button>
+      <article class="product" data-id="tira-led-10m" data-cat="iluminacion" data-price="64900" data-name="tira led rgb 10 m con control">
+        <a class="thumb" href="productos/tira-led-10m.html" tabindex="-1" aria-hidden="true"><img src="img/tira-led-10m.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/tira-led-10m-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Iluminaci&#243;n &#183; Ambiente</div>
+          <h3 class="card-title"><a href="productos/tira-led-10m.html">Tira LED RGB 10 m con Control</a></h3>
+          <p>10 metros de luz RGB con control para cambiar colores.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$64.900<small>COP</small></div>
+            <button class="btn-add" data-add="tira-led-10m" data-name="Tira LED RGB 10 m con Control" type="button" aria-label="Agregar Tira LED RGB 10 m con Control al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="hogar">
-        <a class="thumb" href="productos/camara-ptz-exterior.html" aria-label="Ver C&#225;mara WiFi PTZ para Exterior"><img src="img/camara-ptz-exterior.webp" alt="C&#225;mara WiFi PTZ para Exterior" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Hogar &#183; Seguridad</div>
-        <h2 class="card-title"><a href="productos/camara-ptz-exterior.html">C&#225;mara WiFi PTZ para Exterior</a></h2>
-        <p>Gira 355&#176;, sigue a las personas y tiene visi&#243;n nocturna a color.</p>
-        <div class="price">139.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/camara-ptz-exterior.html">Ver detalle</a>
-        <button class="btn-add" data-add="camara-ptz-exterior" data-name="C&#225;mara WiFi PTZ para Exterior" type="button">Agregar</button>
+      <article class="product" data-id="camara-ptz-exterior" data-cat="hogar" data-price="139900" data-name="c&#225;mara wifi ptz para exterior">
+        <a class="thumb" href="productos/camara-ptz-exterior.html" tabindex="-1" aria-hidden="true"><img src="img/camara-ptz-exterior.webp" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/camara-ptz-exterior-2.webp" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Hogar &#183; Seguridad</div>
+          <h3 class="card-title"><a href="productos/camara-ptz-exterior.html">C&#225;mara WiFi PTZ para Exterior</a></h3>
+          <p>Gira 355&#176;, sigue a las personas y tiene visi&#243;n nocturna a color.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$139.900<small>COP</small></div>
+            <button class="btn-add" data-add="camara-ptz-exterior" data-name="C&#225;mara WiFi PTZ para Exterior" type="button" aria-label="Agregar C&#225;mara WiFi PTZ para Exterior al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="hogar">
-        <a class="thumb" href="productos/camara-360-bombillo.html" aria-label="Ver C&#225;mara WiFi 360&#176; tipo Bombillo"><img src="img/camara-360-bombillo.jpg" alt="C&#225;mara WiFi 360&#176; tipo Bombillo" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Hogar &#183; Seguridad</div>
-        <h2 class="card-title"><a href="productos/camara-360-bombillo.html">C&#225;mara WiFi 360&#176; tipo Bombillo</a></h2>
-        <p>Se instala en un portabombillo, gira 355&#176; y graba en microSD.</p>
-        <div class="price">99.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/camara-360-bombillo.html">Ver detalle</a>
-        <button class="btn-add" data-add="camara-360-bombillo" data-name="C&#225;mara WiFi 360&#176; tipo Bombillo" type="button">Agregar</button>
+      <article class="product" data-id="camara-360-bombillo" data-cat="hogar" data-price="99900" data-name="c&#225;mara wifi 360&#176; tipo bombillo">
+        <a class="thumb" href="productos/camara-360-bombillo.html" tabindex="-1" aria-hidden="true"><img src="img/camara-360-bombillo.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/camara-360-bombillo-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Hogar &#183; Seguridad</div>
+          <h3 class="card-title"><a href="productos/camara-360-bombillo.html">C&#225;mara WiFi 360&#176; tipo Bombillo</a></h3>
+          <p>Se instala en un portabombillo, gira 355&#176; y graba en microSD.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$99.900<small>COP</small></div>
+            <button class="btn-add" data-add="camara-360-bombillo" data-name="C&#225;mara WiFi 360&#176; tipo Bombillo" type="button" aria-label="Agregar C&#225;mara WiFi 360&#176; tipo Bombillo al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="hogar">
-        <a class="thumb" href="productos/mini-proyector-hd.html" aria-label="Ver Mini Proyector HD WiFi 6 Android"><img src="img/mini-proyector-hd.jpg" alt="Mini Proyector HD WiFi 6 Android" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Hogar &#183; Entretenimiento</div>
-        <h2 class="card-title"><a href="productos/mini-proyector-hd.html">Mini Proyector HD WiFi 6 Android</a></h2>
-        <p>Resoluci&#243;n nativa 720p, WiFi, Bluetooth, HDMI y control remoto.</p>
-        <div class="price">249.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/mini-proyector-hd.html">Ver detalle</a>
-        <button class="btn-add" data-add="mini-proyector-hd" data-name="Mini Proyector HD WiFi 6 Android" type="button">Agregar</button>
+      <article class="product" data-id="mini-proyector-hd" data-cat="hogar" data-price="249900" data-name="mini proyector hd wifi 6 android">
+        <a class="thumb" href="productos/mini-proyector-hd.html" tabindex="-1" aria-hidden="true"><img src="img/mini-proyector-hd.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/mini-proyector-hd-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Hogar &#183; Entretenimiento</div>
+          <h3 class="card-title"><a href="productos/mini-proyector-hd.html">Mini Proyector HD WiFi 6 Android</a></h3>
+          <p>Resoluci&#243;n nativa 720p, WiFi, Bluetooth, HDMI y control remoto.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$249.900<small>COP</small></div>
+            <button class="btn-add" data-add="mini-proyector-hd" data-name="Mini Proyector HD WiFi 6 Android" type="button" aria-label="Agregar Mini Proyector HD WiFi 6 Android al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="iluminacion">
-        <a class="thumb" href="productos/proyector-galaxias-12.html" aria-label="Ver Proyector de Galaxias 12 en 1"><img src="img/proyector-galaxias-12.jpg" alt="Proyector de Galaxias 12 en 1" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Iluminaci&#243;n &#183; Decoraci&#243;n</div>
-        <h2 class="card-title"><a href="productos/proyector-galaxias-12.html">Proyector de Galaxias 12 en 1</a></h2>
-        <p>12 dise&#241;os intercambiables, luz nocturna y enfoque ajustable.</p>
-        <div class="price">99.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/proyector-galaxias-12.html">Ver detalle</a>
-        <button class="btn-add" data-add="proyector-galaxias-12" data-name="Proyector de Galaxias 12 en 1" type="button">Agregar</button>
+      <article class="product" data-id="proyector-galaxias-12" data-cat="iluminacion" data-price="99900" data-name="proyector de galaxias 12 en 1">
+        <a class="thumb" href="productos/proyector-galaxias-12.html" tabindex="-1" aria-hidden="true"><img src="img/proyector-galaxias-12.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/proyector-galaxias-12-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Iluminaci&#243;n &#183; Decoraci&#243;n</div>
+          <h3 class="card-title"><a href="productos/proyector-galaxias-12.html">Proyector de Galaxias 12 en 1</a></h3>
+          <p>12 dise&#241;os intercambiables, luz nocturna y enfoque ajustable.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$99.900<small>COP</small></div>
+            <button class="btn-add" data-add="proyector-galaxias-12" data-name="Proyector de Galaxias 12 en 1" type="button" aria-label="Agregar Proyector de Galaxias 12 en 1 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
-      <article class="product" data-cat="iluminacion">
-        <a class="thumb" href="productos/proyector-astronauta.html" aria-label="Ver L&#225;mpara Proyector Astronauta"><img src="img/proyector-astronauta.jpg" alt="L&#225;mpara Proyector Astronauta" loading="lazy" width="600" height="600"></a>
-        <div class="tag">Iluminaci&#243;n &#183; Decoraci&#243;n</div>
-        <h2 class="card-title"><a href="productos/proyector-astronauta.html">L&#225;mpara Proyector Astronauta</a></h2>
-        <p>Proyecta estrellas y nebulosas de colores, con control remoto.</p>
-        <div class="price">59.900<small>COP</small></div>
-        <div class="meta">Envío a todo Colombia</div>
-        <a class="btn-link" href="productos/proyector-astronauta.html">Ver detalle</a>
-        <button class="btn-add" data-add="proyector-astronauta" data-name="L&#225;mpara Proyector Astronauta" type="button">Agregar</button>
+      <article class="product" data-id="proyector-astronauta" data-cat="iluminacion" data-price="59900" data-name="l&#225;mpara proyector astronauta">
+        <a class="thumb" href="productos/proyector-astronauta.html" tabindex="-1" aria-hidden="true"><img src="img/proyector-astronauta.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/proyector-astronauta-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Iluminaci&#243;n &#183; Decoraci&#243;n</div>
+          <h3 class="card-title"><a href="productos/proyector-astronauta.html">L&#225;mpara Proyector Astronauta</a></h3>
+          <p>Proyecta estrellas y nebulosas de colores, con control remoto.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$59.900<small>COP</small></div>
+            <button class="btn-add" data-add="proyector-astronauta" data-name="L&#225;mpara Proyector Astronauta" type="button" aria-label="Agregar L&#225;mpara Proyector Astronauta al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
       </article>
     </div>
+    <p class="empty" id="empty" hidden>No encontramos productos con ese filtro. Prueba con otra búsqueda.</p>
   </main>
-  <footer>
-    <div class="foot-cols">
-      <div><strong>Kairos Tecnology</strong><br>Accesorios de tecnología · Bogotá, Colombia</div>
-      <div>Correo: kairos.tecnology.tienda@gmail.com<br>Instagram · TikTok · Facebook</div>
-      <div><a href="terminos.html">Términos y condiciones</a><br><a href="privacidad.html">Política de privacidad</a></div>
+  <footer class="site-footer">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="logo.svg" alt="" width="36" height="36"><span>KAIROS <em>TECNOLOGY</em></span></a>
+        <p>Accesorios de tecnología con envío a todo Colombia. Bogotá, Colombia.</p>
+      </div>
+      <div><h2>Tienda</h2><a href="productos.html#audio">Audio</a><a href="productos.html#relojes">Relojes</a><a href="productos.html#carga">Carga</a><a href="productos.html#accesorios">Accesorios</a><a href="productos.html#iluminacion">Iluminación</a><a href="productos.html#hogar">Hogar</a></div>
+      <div><h2>Ayuda</h2><a href="contacto.html">Contacto</a><a href="carrito.html">Mi carrito</a><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Política de privacidad</a></div>
+      <div><h2>Escríbenos</h2><a href="mailto:kairos.tecnology.tienda@gmail.com">kairos.tecnology.tienda@gmail.com</a><span>Instagram · TikTok · Facebook</span></div>
     </div>
     <p class="foot-legal">© 2026 Kairos Tecnology. Todos los derechos reservados.</p>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/catalogo.js"></script>
   <script src="js/app.js"></script>
+
 </body>
 </html>
