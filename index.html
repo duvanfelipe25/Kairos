@@ -4,56 +4,222 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kairos Tecnology | Accesorios de tecnolog&#237;a en Colombia</title>
-  <meta name="description" content="Aud&#237;fonos, parlantes, diademas y accesorios para tu celular y tu computador. Env&#237;os a todo Colombia.">
+  <meta name="description" content="Aud&#237;fonos, parlantes, smartwatch, cargadores y accesorios para tu celular y tu computador. Env&#237;os a todo Colombia.">
   <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#6D3FE0">
   <link rel="canonical" href="https://duvanfelipe25.github.io/Kairos/index.html">
   <meta property="og:title" content="Kairos Tecnology | Accesorios de tecnolog&#237;a en Colombia">
-  <meta property="og:description" content="Aud&#237;fonos, parlantes, diademas y accesorios para tu celular y tu computador. Env&#237;os a todo Colombia.">
+  <meta property="og:description" content="Aud&#237;fonos, parlantes, smartwatch, cargadores y accesorios para tu celular y tu computador. Env&#237;os a todo Colombia.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://duvanfelipe25.github.io/Kairos/img/diadema-k22.jpg">
   <link rel="icon" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 
 </head>
 <body>
-  <a class="skip" href="#contenido">Ir al contenido</a>  <header>
+  <a class="skip" href="#contenido">Ir al contenido</a>  <div class="topbar">Envíos a todo Colombia · Pago contra entrega en Bogotá</div>
+  <header class="site-header">
     <div class="nav">
       <a class="brand" href="index.html">
-        <img src="logo.svg" alt="Logo Kairos Tecnology" width="40" height="40">
-        KAIROS TECNOLOGY
+        <img src="logo.svg" alt="" width="40" height="40">
+        <span>KAIROS <em>TECNOLOGY</em></span>
       </a>
-      <nav class="pills" aria-label="Principal">
-        <a class="pill" href="productos.html">Explorar productos</a>
-        <a class="pill" href="nosotros.html">Nosotros</a>
-        <a class="pill" href="contacto.html">Contacto</a>
-        <a class="pill cart-pill" href="carrito.html" aria-label="Carrito">Carrito <span class="cart-count" id="cart-count">0</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Principal">
+          <a class="nav-link" href="index.html" aria-current="page">Inicio</a>
+          <a class="nav-link" href="productos.html">Productos</a>
+          <a class="nav-link" href="nosotros.html">Nosotros</a>
+          <a class="nav-link" href="contacto.html">Contacto</a>
       </nav>
+      <div class="nav-actions">
+        <a class="cart-btn" href="carrito.html" aria-label="Ver carrito"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="cart-count" id="cart-count" data-count="0">0</span></a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
     </div>
   </header>
   <main id="contenido">
-    <section class="intro">
-      <h1>Tu tecnología, <span>con confianza</span></h1>
-      <p>Audífonos, parlantes, smartwatch, cargadores y más accesorios para tus dispositivos. Envíos a todo Colombia.</p>
-      <a class="cta" href="productos.html">Ver productos</a>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Tienda de tecnología · Colombia</span>
+        <h1>Tu tecnología, <span>con confianza</span></h1>
+        <p>Audífonos, parlantes, smartwatch, cargadores y más accesorios para tus dispositivos. Mira colores y stock en tiempo real y arma tu pedido en minutos.</p>
+        <div class="hero-ctas">
+          <a class="cta" href="productos.html">Ver productos <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="cta ghost" href="#destacados">Más vendidos</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>42+</strong><span>productos</span></li>
+          <li><strong>6</strong><span>categorías</span></li>
+          <li><strong>32</strong><span>departamentos con envío</span></li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob"></div>
+        <img class="pic pic-1" src="img/diadema-k22.jpg" alt="" width="420" height="420">
+        <img class="pic pic-2" src="img/parlante-karaoke.jpg" alt="" width="260" height="260">
+        <img class="pic pic-3" src="img/smartwatch-9-mini.jpg" alt="" width="220" height="220">
+      </div>
     </section>
-    <section class="perks">
-      <div class="perk"><strong>Envíos a todo el país</strong><span>Llegamos a donde estés.</span></div>
-      <div class="perk"><strong>Calidad verificada</strong><span>Solo vendemos lo que usaríamos nosotros.</span></div>
-      <div class="perk"><strong>Atención cercana</strong><span>Te respondemos rápido y hablamos claro.</span></div>
+
+    <section class="perks" aria-label="Por qué comprar en Kairos">
+      <div class="perk"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div><strong>Envíos a todo el país</strong><span>Llegamos a donde estés.</span></div></div>
+      <div class="perk"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><strong>Calidad verificada</strong><span>Solo vendemos lo que usaríamos nosotros.</span></div></div>
+      <div class="perk"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><strong>Paga como prefieras</strong><span>Transferencia o contra entrega en Bogotá.</span></div></div>
+      <div class="perk"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><div><strong>Atención cercana</strong><span>Te respondemos rápido y hablamos claro.</span></div></div>
     </section>
-    <section class="slogan"><p>Conéctate <span>con confianza</span></p></section>
+
+    <section class="section">
+      <div class="section-head"><h2>Compra por categoría</h2><a href="productos.html">Ver todo <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="cats">
+      <a class="cat-tile" href="productos.html#audio"><img src="img/diadema-k22.jpg" alt="" loading="lazy" width="300" height="300"><span><strong>Audio</strong><small>Audífonos, diademas y parlantes · 19</small></span></a>
+      <a class="cat-tile" href="productos.html#relojes"><img src="img/combo-smartwatch-jl19.jpg" alt="" loading="lazy" width="300" height="300"><span><strong>Relojes</strong><small>Smartwatch y combos · 3</small></span></a>
+      <a class="cat-tile" href="productos.html#carga"><img src="img/cargador-3en1-plegable.jpg" alt="" loading="lazy" width="300" height="300"><span><strong>Carga</strong><small>Cargadores y power banks · 7</small></span></a>
+      <a class="cat-tile" href="productos.html#accesorios"><img src="img/mousepad.jpg" alt="" loading="lazy" width="300" height="300"><span><strong>Accesorios</strong><small>Soportes, teclados y más · 4</small></span></a>
+      <a class="cat-tile" href="productos.html#iluminacion"><img src="img/mini-aro-luz.jpg" alt="" loading="lazy" width="300" height="300"><span><strong>Iluminación</strong><small>Aros de luz, LED y proyectores · 6</small></span></a>
+      <a class="cat-tile" href="productos.html#hogar"><img src="img/camara-ptz-exterior.webp" alt="" loading="lazy" width="300" height="300"><span><strong>Hogar</strong><small>Cámaras y proyectores · 3</small></span></a>
+      </div>
+    </section>
+
+    <section class="section" id="destacados">
+      <div class="section-head"><h2>Destacados</h2><a href="productos.html">Ver catálogo <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="grid">
+      <article class="product" data-id="smartwatch-iw10-ultra" data-cat="relojes" data-price="199900" data-name="smartwatch iw10 ultra">
+        <a class="thumb" href="productos/smartwatch-iw10-ultra.html" tabindex="-1" aria-hidden="true"><img src="img/smartwatch-iw10-ultra.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/smartwatch-iw10-ultra-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Relojes &#183; Smartwatch</div>
+          <h3 class="card-title"><a href="productos/smartwatch-iw10-ultra.html">Smartwatch IW10 Ultra</a></h3>
+          <p>Pantalla HD de 2,02&quot;, llamadas, NFC y carga inal&#225;mbrica.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$199.900<small>COP</small></div>
+            <button class="btn-add" data-add="smartwatch-iw10-ultra" data-name="Smartwatch IW10 Ultra" type="button" aria-label="Agregar Smartwatch IW10 Ultra al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-id="diadema-g61" data-cat="audio" data-price="104900" data-name="diadema gamer rgb g61">
+        <a class="thumb" href="productos/diadema-g61.html" tabindex="-1" aria-hidden="true"><img src="img/diadema-g61.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/diadema-g61-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Gaming</div>
+          <h3 class="card-title"><a href="productos/diadema-g61.html">Diadema Gamer RGB G61</a></h3>
+          <p>Luces RGB, micr&#243;fono flexible y almohadillas acolchadas.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$104.900<small>COP</small></div>
+            <button class="btn-add" data-add="diadema-g61" data-name="Diadema Gamer RGB G61" type="button" aria-label="Agregar Diadema Gamer RGB G61 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-id="parlante-karaoke" data-cat="audio" data-price="69900" data-name="parlante karaoke con 2 micr&#243;fonos">
+        <a class="thumb" href="productos/parlante-karaoke.html" tabindex="-1" aria-hidden="true"><img src="img/parlante-karaoke.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/parlante-karaoke-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Karaoke</div>
+          <h3 class="card-title"><a href="productos/parlante-karaoke.html">Parlante Karaoke con 2 Micr&#243;fonos</a></h3>
+          <p>Mini karaoke port&#225;til con 2 micr&#243;fonos inal&#225;mbricos y luces de colores.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$69.900<small>COP</small></div>
+            <button class="btn-add" data-add="parlante-karaoke" data-name="Parlante Karaoke con 2 Micr&#243;fonos" type="button" aria-label="Agregar Parlante Karaoke con 2 Micr&#243;fonos al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-id="mini-proyector-hd" data-cat="hogar" data-price="249900" data-name="mini proyector hd wifi 6 android">
+        <a class="thumb" href="productos/mini-proyector-hd.html" tabindex="-1" aria-hidden="true"><img src="img/mini-proyector-hd.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/mini-proyector-hd-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Hogar &#183; Entretenimiento</div>
+          <h3 class="card-title"><a href="productos/mini-proyector-hd.html">Mini Proyector HD WiFi 6 Android</a></h3>
+          <p>Resoluci&#243;n nativa 720p, WiFi, Bluetooth, HDMI y control remoto.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$249.900<small>COP</small></div>
+            <button class="btn-add" data-add="mini-proyector-hd" data-name="Mini Proyector HD WiFi 6 Android" type="button" aria-label="Agregar Mini Proyector HD WiFi 6 Android al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-id="cargador-3en1-plegable" data-cat="carga" data-price="124900" data-name="cargador inal&#225;mbrico plegable 3 en 1">
+        <a class="thumb" href="productos/cargador-3en1-plegable.html" tabindex="-1" aria-hidden="true"><img src="img/cargador-3en1-plegable.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/cargador-3en1-plegable-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Inal&#225;mbrica</div>
+          <h3 class="card-title"><a href="productos/cargador-3en1-plegable.html">Cargador Inal&#225;mbrico Plegable 3 en 1</a></h3>
+          <p>Carga celular, reloj y aud&#237;fonos a la vez; se pliega para viajar.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$124.900<small>COP</small></div>
+            <button class="btn-add" data-add="cargador-3en1-plegable" data-name="Cargador Inal&#225;mbrico Plegable 3 en 1" type="button" aria-label="Agregar Cargador Inal&#225;mbrico Plegable 3 en 1 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-id="audifonos-f340" data-cat="audio" data-price="79900" data-name="aud&#237;fonos inal&#225;mbricos f340">
+        <a class="thumb" href="productos/audifonos-f340.html" tabindex="-1" aria-hidden="true"><img src="img/audifonos-f340.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/audifonos-f340-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Audio &#183; Inal&#225;mbrico</div>
+          <h3 class="card-title"><a href="productos/audifonos-f340.html">Aud&#237;fonos Inal&#225;mbricos F340</a></h3>
+          <p>Bluetooth 5.0, controles t&#225;ctiles multifunci&#243;n y micr&#243;fono para llamadas.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$79.900<small>COP</small></div>
+            <button class="btn-add" data-add="audifonos-f340" data-name="Aud&#237;fonos Inal&#225;mbricos F340" type="button" aria-label="Agregar Aud&#237;fonos Inal&#225;mbricos F340 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-id="proyector-galaxias-12" data-cat="iluminacion" data-price="99900" data-name="proyector de galaxias 12 en 1">
+        <a class="thumb" href="productos/proyector-galaxias-12.html" tabindex="-1" aria-hidden="true"><img src="img/proyector-galaxias-12.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/proyector-galaxias-12-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Iluminaci&#243;n &#183; Decoraci&#243;n</div>
+          <h3 class="card-title"><a href="productos/proyector-galaxias-12.html">Proyector de Galaxias 12 en 1</a></h3>
+          <p>12 dise&#241;os intercambiables, luz nocturna y enfoque ajustable.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$99.900<small>COP</small></div>
+            <button class="btn-add" data-add="proyector-galaxias-12" data-name="Proyector de Galaxias 12 en 1" type="button" aria-label="Agregar Proyector de Galaxias 12 en 1 al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-id="power-bank-solar-20000" data-cat="carga" data-price="139900" data-name="power bank solar 20.000 mah">
+        <a class="thumb" href="productos/power-bank-solar-20000.html" tabindex="-1" aria-hidden="true"><img src="img/power-bank-solar-20000.jpg" alt="" loading="lazy" width="600" height="600"><img class="alt" src="img/power-bank-solar-20000-2.jpg" alt="" loading="lazy" width="600" height="600"><span class="stock-badge" data-stock-badge></span></a>
+        <div class="product-body">
+          <div class="tag">Carga &#183; Port&#225;til</div>
+          <h3 class="card-title"><a href="productos/power-bank-solar-20000.html">Power Bank Solar 20.000 mAh</a></h3>
+          <p>Bater&#237;a port&#225;til con panel solar y 4 cables integrados.</p>
+          <div class="swatches" data-swatches aria-label="Colores disponibles"></div>
+          <div class="card-foot">
+            <div class="price">$139.900<small>COP</small></div>
+            <button class="btn-add" data-add="power-bank-solar-20000" data-name="Power Bank Solar 20.000 mAh" type="button" aria-label="Agregar Power Bank Solar 20.000 mAh al carrito"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Agregar</span></button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="section steps-wrap">
+      <h2>Comprar es fácil</h2>
+      <ol class="steps">
+        <li><strong>Elige</strong><span>Escoge el producto, el color y la cantidad. Ves el stock disponible al instante.</span></li>
+        <li><strong>Revisa tu carrito</strong><span>Suma o quita unidades y elimina lo que ya no quieras.</span></li>
+        <li><strong>Confirma tu pedido</strong><span>Toca Comprar, deja tus datos de envío y te confirmamos el pago y la entrega.</span></li>
+      </ol>
+    </section>
+
+    <section class="slogan"><p>Conéctate <span>con confianza</span></p><a class="cta light" href="productos.html">Empezar a comprar</a></section>
   </main>
-  <footer>
-    <div class="foot-cols">
-      <div><strong>Kairos Tecnology</strong><br>Accesorios de tecnología · Bogotá, Colombia</div>
-      <div>Correo: kairos.tecnology.tienda@gmail.com<br>Instagram · TikTok · Facebook</div>
-      <div><a href="terminos.html">Términos y condiciones</a><br><a href="privacidad.html">Política de privacidad</a></div>
+  <footer class="site-footer">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="logo.svg" alt="" width="36" height="36"><span>KAIROS <em>TECNOLOGY</em></span></a>
+        <p>Accesorios de tecnología con envío a todo Colombia. Bogotá, Colombia.</p>
+      </div>
+      <div><h2>Tienda</h2><a href="productos.html#audio">Audio</a><a href="productos.html#relojes">Relojes</a><a href="productos.html#carga">Carga</a><a href="productos.html#accesorios">Accesorios</a><a href="productos.html#iluminacion">Iluminación</a><a href="productos.html#hogar">Hogar</a></div>
+      <div><h2>Ayuda</h2><a href="contacto.html">Contacto</a><a href="carrito.html">Mi carrito</a><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Política de privacidad</a></div>
+      <div><h2>Escríbenos</h2><a href="mailto:kairos.tecnology.tienda@gmail.com">kairos.tecnology.tienda@gmail.com</a><span>Instagram · TikTok · Facebook</span></div>
     </div>
     <p class="foot-legal">© 2026 Kairos Tecnology. Todos los derechos reservados.</p>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/catalogo.js"></script>
   <script src="js/app.js"></script>
+
 </body>
 </html>
