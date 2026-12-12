@@ -550,8 +550,19 @@
       var box = e.target.closest(".qty");
       if (box) setQty(+box.getAttribute("data-index"), parseInt(e.target.value, 10) || 1);
     });
-    $("#cart-clear").addEventListener("click", function () {
-      if (!window.confirm("¿Quieres quitar todos los productos del carrito?")) return;
+    // Vaciar pide un segundo toque para confirmar (sin ventanas emergentes del navegador)
+    var clearBtn = $("#cart-clear"), clearTimer;
+    clearBtn.addEventListener("click", function () {
+      if (!clearBtn.classList.contains("confirm")) {
+        clearBtn.classList.add("confirm");
+        clearBtn.textContent = "¿Seguro? Toca otra vez para vaciar";
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(function () { clearBtn.classList.remove("confirm"); clearBtn.textContent = "Vaciar carrito"; }, 4000);
+        return;
+      }
+      clearTimeout(clearTimer);
+      clearBtn.classList.remove("confirm");
+      clearBtn.textContent = "Vaciar carrito";
       writeCart([]);
       renderCart();
     });
