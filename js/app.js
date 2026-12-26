@@ -1,4 +1,4 @@
-// Kairos Tecnology: comportamiento de la tienda.
+// Kairos Technology: comportamiento de la tienda.
 // - Inventario en vivo (stock y colores) leído desde Google Sheets o data/inventario.csv.
 // - Carrito con cantidades, colores y opción de quitar productos (guardado en el navegador).
 // - Catálogo con búsqueda, filtros y orden; página de producto con colores y cantidad.
