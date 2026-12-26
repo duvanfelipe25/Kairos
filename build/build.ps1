@@ -1,4 +1,4 @@
-﻿# Genera todas las páginas de Kairos Tecnology a partir de data\productos.json.
+﻿# Genera todas las páginas de Kairos Technology a partir de data\productos.json.
 # Uso (en PowerShell, desde la carpeta Kairo):  powershell -ExecutionPolicy Bypass -File build\build.ps1
 #
 # El stock y los colores NO se escriben aquí: la página los lee en vivo desde Google Sheets
@@ -95,7 +95,7 @@ function Get-Header([string]$rel, [string]$active) {
     <div class="nav">
       <a class="brand" href="$($rel)index.html">
         <img src="$($rel)logo.svg" alt="" width="40" height="40">
-        <span>KAIROS <em>TECNOLOGY</em></span>
+        <span>KAIROS <em>TECHNOLOGY</em></span>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
 $($nav -join "`n")
@@ -116,14 +116,14 @@ function Get-Footer([string]$rel, [string]$extraScripts = '') {
   <footer class="site-footer">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="$($rel)index.html"><img src="$($rel)logo.svg" alt="" width="36" height="36"><span>KAIROS <em>TECNOLOGY</em></span></a>
+        <a class="brand" href="$($rel)index.html"><img src="$($rel)logo.svg" alt="" width="36" height="36"><span>KAIROS <em>TECHNOLOGY</em></span></a>
         <p>Accesorios de tecnología con envío a todo Colombia. Bogotá, Colombia.</p>
       </div>
       <div><h2>Tienda</h2>$($cats -join '')</div>
       <div><h2>Ayuda</h2><a href="$($rel)contacto.html">Contacto</a><a href="$($rel)carrito.html">Mi carrito</a><a href="$($rel)terminos.html">Términos y condiciones</a><a href="$($rel)privacidad.html">Política de privacidad</a></div>
       <div><h2>Escríbenos</h2><a href="mailto:$(E $Email)">$(E $Email)</a><span>Instagram · TikTok · Facebook</span></div>
     </div>
-    <p class="foot-legal">© 2026 Kairos Tecnology. Todos los derechos reservados.</p>
+    <p class="foot-legal">© 2026 Kairos Technology. Todos los derechos reservados.</p>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="$($rel)js/config.js"></script>
@@ -175,7 +175,7 @@ $catTiles = foreach ($k in $catNames.Keys) {
     "      <a class=""cat-tile"" href=""productos.html#$k""><img src=""img/$($inCat[0].images[0])"" alt="""" loading=""lazy"" width=""300"" height=""300""><span><strong>$($catNames[$k])</strong><small>$($catBlurb[$k]) · $($inCat.Count)</small></span></a>"
   }
 }
-$pageHome = (Get-Head 'Kairos Tecnology | Accesorios de tecnología en Colombia' 'Audífonos, parlantes, smartwatch, cargadores y accesorios para tu celular y tu computador. Envíos a todo Colombia.' '' 'index.html' '' $heroPics[0].images[0]) +
+$pageHome = (Get-Head 'Kairos Technology | Accesorios de tecnología en Colombia' 'Audífonos, parlantes, smartwatch, cargadores y accesorios para tu celular y tu computador. Envíos a todo Colombia.' '' 'index.html' '' $heroPics[0].images[0]) +
   (Get-Header '' 'inicio') + @"
   <main id="contenido">
     <section class="hero">
@@ -246,7 +246,7 @@ $filterButtons = foreach ($k in $catNames.Keys) {
 foreach ($k in $usedCats) {
   if (-not $catNames.Contains($k)) { $filterButtons += "        <button class=""chip"" data-filter=""$k"" type=""button"" aria-pressed=""false"">$(E $k)</button>" }
 }
-$catalog = (Get-Head 'Productos de tecnología | Kairos Tecnology' 'Catálogo de Kairos Tecnology: audífonos, parlantes, smartwatch, cargadores, iluminación LED y cámaras con envío a todo Colombia.' '' 'productos.html') +
+$catalog = (Get-Head 'Productos de tecnología | Kairos Technology' 'Catálogo de Kairos Technology: audífonos, parlantes, smartwatch, cargadores, iluminación LED y cámaras con envío a todo Colombia.' '' 'productos.html') +
   (Get-Header '' 'productos') + @"
   <main id="contenido" class="view">
     <div class="page-head">
@@ -298,12 +298,12 @@ foreach ($p in $products) {
     "name": "$(E $p.name)",
     "image": "$SiteUrl/img/$($p.images[0])",
     "description": "$(E $p.longDesc)",
-    "brand": { "@type": "Brand", "name": "Kairos Tecnology" },
+    "brand": { "@type": "Brand", "name": "Kairos Technology" },
     "offers": { "@type": "Offer", "priceCurrency": "COP", "price": "$($p.price)", "availability": "https://schema.org/InStock", "url": "$SiteUrl/productos/$($p.id).html" }
   }
   </script>
 "@
-  $page = (Get-Head "$($p.name) | Kairos Tecnology" $desc '../' "productos/$($p.id).html" $ld $p.images[0]) +
+  $page = (Get-Head "$($p.name) | Kairos Technology" $desc '../' "productos/$($p.id).html" $ld $p.images[0]) +
     (Get-Header '../' 'productos') + @"
   <main id="contenido" class="view">
     <nav class="crumbs" aria-label="Ruta"><a href="../index.html">Inicio</a> / <a href="../productos.html">Productos</a> / <a href="../productos.html#$($p.category)">$(Cat-Name $p.category)</a> / <span>$(E $p.name)</span></nav>
@@ -368,12 +368,12 @@ $($relatedCards -join "`n")
 }
 
 # ---------- Nosotros ----------
-$nosotros = (Get-Head 'Quiénes somos | Kairos Tecnology' 'Conoce la misión, la visión y los valores de Kairos Tecnology, tienda de accesorios de tecnología en Colombia.' '' 'nosotros.html') +
+$nosotros = (Get-Head 'Quiénes somos | Kairos Technology' 'Conoce la misión, la visión y los valores de Kairos Technology, tienda de accesorios de tecnología en Colombia.' '' 'nosotros.html') +
   (Get-Header '' 'nosotros') + @"
   <main id="contenido" class="view">
     <div class="page-head">
       <h1 class="view-title">Quiénes somos</h1>
-      <p class="lead">Kairos Tecnology nace para que comprar accesorios tecnológicos sea fácil, seguro y cercano.</p>
+      <p class="lead">Kairos Technology nace para que comprar accesorios tecnológicos sea fácil, seguro y cercano.</p>
     </div>
     <div class="about">
       <section class="info-card"><h2>Misión</h2><p>Ofrecer accesorios de tecnología de buena calidad a precios justos, con envíos a todo Colombia y una atención cercana que haga de cada compra una decisión confiable.</p></section>
@@ -391,7 +391,7 @@ $nosotros = (Get-Head 'Quiénes somos | Kairos Tecnology' 'Conoce la misión, la
 Write-Page 'nosotros.html' $nosotros
 
 # ---------- Contacto ----------
-$contacto = (Get-Head 'Contacto | Kairos Tecnology' 'Escríbenos a Kairos Tecnology. Envíos a todo Colombia desde Bogotá.' '' 'contacto.html') +
+$contacto = (Get-Head 'Contacto | Kairos Technology' 'Escríbenos a Kairos Technology. Envíos a todo Colombia desde Bogotá.' '' 'contacto.html') +
   (Get-Header '' 'contacto') + @"
   <main id="contenido" class="view">
     <div class="page-head">
@@ -410,7 +410,7 @@ $contacto = (Get-Head 'Contacto | Kairos Tecnology' 'Escríbenos a Kairos Tecnol
 Write-Page 'contacto.html' $contacto
 
 # ---------- Carrito ----------
-$carrito = (Get-Head 'Carrito | Kairos Tecnology' 'Tu carrito de compras en Kairos Tecnology.' '' 'carrito.html') +
+$carrito = (Get-Head 'Carrito | Kairos Technology' 'Tu carrito de compras en Kairos Technology.' '' 'carrito.html') +
   (Get-Header '' 'carrito') + @"
   <main id="contenido" class="view">
     <div class="page-head">
@@ -473,7 +473,7 @@ $carrito = (Get-Head 'Carrito | Kairos Tecnology' 'Tu carrito de compras en Kair
 Write-Page 'carrito.html' $carrito
 
 # ---------- Términos y privacidad (borradores) ----------
-$terminos = (Get-Head 'Términos y condiciones | Kairos Tecnology' 'Términos y condiciones de compra en Kairos Tecnology.' '' 'terminos.html') +
+$terminos = (Get-Head 'Términos y condiciones | Kairos Technology' 'Términos y condiciones de compra en Kairos Technology.' '' 'terminos.html') +
   (Get-Header '' '') + @"
   <main id="contenido" class="view prose">
     <h1 class="view-title">Términos y condiciones</h1>
@@ -489,7 +489,7 @@ $terminos = (Get-Head 'Términos y condiciones | Kairos Tecnology' 'Términos y 
 "@ + (Get-Footer '')
 Write-Page 'terminos.html' $terminos
 
-$privacidad = (Get-Head 'Política de privacidad | Kairos Tecnology' 'Cómo Kairos Tecnology trata tus datos personales.' '' 'privacidad.html') +
+$privacidad = (Get-Head 'Política de privacidad | Kairos Technology' 'Cómo Kairos Technology trata tus datos personales.' '' 'privacidad.html') +
   (Get-Header '' '') + @"
   <main id="contenido" class="view prose">
     <h1 class="view-title">Política de privacidad</h1>
